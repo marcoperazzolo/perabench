@@ -1,14 +1,16 @@
-data,tipo,modello,file,schede,limite_watt,driver,motore,versione,contesto,legge_token_s,legge_su_token,scrive_token_s,watt,gradi,dollari_al_milione,nota
-2026-12-26,misura,Qwen4 35B A3B,UD-IQ2_S,1,150,539.41,llama.cpp,b13710,,547,2048,,,,,"solo lettura, a scheda fresca"
-2026-12-25,misura,Qwen4 35B A3B,UD-IQ2_S,1,150,539.41,llama.cpp,b13710,131072,200,10822,29,,,0.686,
-2026-12-25,misura,Qwen4 35B A3B,UD-IQ2_S,1,150,539.41,llama.cpp,b13710,131072,156,10822,26.2,,,0.759,"con le bozze MTP, che qui non convengono"
-2026-12-25,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,539.41,llama.cpp,,65536,,,38,,,0.523,
-2026-12-25,misura,gpt-oss-20b,MXFP4,1,150,539.41,llama.cpp,,131072,,,24,,,0.829,
-2026-12-25,misura,Gemma 4 26B A4B,UD-Q3_K_XL,1,150,539.41,llama.cpp,,65536,,,28,,,0.71,
-2026-12-15,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,582.99,llama.cpp,b13046,65536,597,6600,46.4,,,0.429,prima di cambiare driver
-2026-12-15,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,539.41,llama.cpp,b13046,65536,588,6600,36.4,,,0.546,"stessa prova, col driver che serve per i giochi"
-2026-12-08,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,125,582.99,llama.cpp,b13046,65536,505,7911,40.5,110,66,0.435,scheda a 1012 MHz
-2026-12-08,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,582.99,llama.cpp,b13046,65536,106,65502,24.5,66,80,0.515,"dopo dieci minuti di lavoro, rallentata dal caldo"
-2026-12-08,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,582.99,llama.cpp,b13046,65536,622,512,49.95,152,58,0.448,
-2026-12-07,misura,Qwen3.8 27B,UD-Q3_K_XL,1,125,582.99,llama.cpp,b13046,,115,512,10.1,,77,1.91,"versione ufficiale, scheda a 1012 MHz"
-2026-12-07,misura,Qwen3.8 27B,UD-Q3_K_XL,1,125,582.99,llama.cpp,b13046,65536,125,512,10.0,,72,1.93,"compilato per la P100, scheda a 1012 MHz"
+data,tipo,modello,file,schede,limite_watt,driver,motore,versione,contesto,ragionamento,ragionamento_max_token,mtp_token,mtp_accettati_percento,kv,flash_attention,strati_in_ram,temperatura,top_p,top_k,min_p,presence,repeat,legge_token_s,legge_su_token,scrive_token_s,watt,gradi,dollari_al_milione,nota
+2026-12-26,misura,Qwen4 35B A3B,UD-IQ2_S,1,150,539.41,llama.cpp,b13710,,testo grezzo,,0,,q8_0,sì,,,,,,,,547,2048,,,,,"solo lettura, a scheda fresca"
+2026-12-25,misura,Qwen4 35B A3B,UD-IQ2_S,1,150,539.41,llama.cpp,b13710,131072,non annotato,,0,,q8_0,in parte,,,,,,,,200,10822,29,,,0.686,
+2026-12-25,misura,Qwen4 35B A3B,UD-IQ2_S,1,150,539.41,llama.cpp,b13710,131072,non annotato,,2,50,q8_0,in parte,,,,,,,,156,10822,26.2,,,0.759,qui l'MTP non conviene
+2026-12-25,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,539.41,llama.cpp,,65536,non annotato,,0,,q8_0,sì,,0.6,0.95,20,0.05,,,,,38,,,0.523,
+2026-12-25,misura,gpt-oss-20b,MXFP4,1,150,539.41,llama.cpp,,131072,non annotato,,0,,q8_0,sì,,1,,,,,,,,24,,,0.829,
+2026-12-25,misura,Gemma 4 26B A4B,UD-Q3_K_XL,1,150,539.41,llama.cpp,,65536,non annotato,,0,,q8_0,sì,,1,0.95,64,,,,,,28,,,0.71,
+2026-12-15,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,539.41,llama.cpp,b13046,65536,spento,,0,,q8_0,sì,,0,,,,,,452,6600,31.3,,,0.635,"driver per i giochi, modello appena caricato"
+2026-12-15,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,539.41,llama.cpp,b13046,65536,spento,,0,,q8_0,sì,,0,,,,,,599,6600,39.2,,,0.507,"driver per i giochi, venti minuti dopo"
+2026-12-15,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,539.41,llama.cpp,b13046,65536,spento,,0,,q8_0,sì,,0,,,,,,588,6600,36.4,,,0.546,"stessa prova, col driver che serve per i giochi"
+2026-12-14,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,582.99,llama.cpp,b13046,65536,spento,,0,,q8_0,sì,,0,,,,,,597,6600,46.4,,,0.429,prima di cambiare driver
+2026-12-08,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,125,582.99,llama.cpp,b13046,65536,testo grezzo,,0,,q8_0,sì,,,,,,,,505,7911,40.5,110,66,0.435,scheda a 1012 MHz
+2026-12-08,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,582.99,llama.cpp,b13046,65536,non annotato,,0,,q8_0,sì,,,,,,,,106,65502,24.5,66,80,0.515,"dopo dieci minuti di lavoro, rallentata dal caldo"
+2026-12-08,misura,Qwen3.8 35B A3B,APEX-I-MiniPlus,1,150,582.99,llama.cpp,b13046,65536,testo grezzo,,0,,q8_0,sì,,,,,,,,622,512,49.95,152,58,0.448,
+2026-12-07,misura,Qwen3.8 27B,UD-Q3_K_XL,1,125,582.99,llama.cpp,b13046,,testo grezzo,,0,,q8_0,sì,,,,,,,,115,512,10.1,,77,1.91,"versione ufficiale, scheda a 1012 MHz"
+2026-12-07,misura,Qwen3.8 27B,UD-Q3_K_XL,1,125,582.99,llama.cpp,b13046,65536,testo grezzo,,0,,q8_0,sì,,,,,,,,125,512,10.0,,72,1.93,"compilato per la P100, scheda a 1012 MHz"

@@ -54,21 +54,39 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 </details>
 
+<details><summary>Which settings</summary>
+
+| Model | Where | Settings |
+|---|---|---|
+| Qwen4 35B A3B | online | 8-bit in 34 tests, 4-bit in 13, 16-bit in 5, default temperature and reasoning, always reasons, 1,604 tokens on average |
+| Inkling 2 Mini | online | 4-bit in 52 tests, default temperature and reasoning, reasons in 46 tests out of 52, 2,902 tokens on average |
+| Gemma 4 31B | online | 4-bit in 32 tests, bits not stated in 20, default temperature and reasoning, does not reason |
+| GPT-6 Luna | through a program | Medium reasoning |
+| Gemma 4 26B A4B | online | Bits not stated in 26 tests, 4-bit in 20, 8-bit in 2, 16-bit in 2, default temperature and reasoning, does not reason |
+| Mistral 5 Nano | online | Bits not stated in 12 tests, default temperature and reasoning, always reasons, 1,946 tokens on average |
+| gpt-oss-20b | online | 4-bit in 30 tests, bits not stated in 5, 16-bit in 1, default temperature and reasoning, always reasons, 1,376 tokens on average |
+| Nemotron 3.5 Lightning | online | 16-bit in 29 tests, bits not stated in 12, 4-bit in 1, default temperature and reasoning, always reasons, 5,265 tokens on average |
+| Flint 1.1 | online | 16-bit in 17 tests, default temperature and reasoning, does not reason |
+| GLM 4.7 Flash | online | Bits not stated in 32 tests, default temperature and reasoning, always reasons, 2,928 tokens on average |
+| LFM2.5-24B-A2B | online | Bits not stated in 40 tests, default temperature and reasoning, always reasons, 4,598 tokens on average |
+
+</details>
+
 ## On a Tesla P100
 
-Which open models fit, how fast they run, and what it costs to make them write: electricity at home against the OpenRouter price. Both scores are on the same tests: at home the model is compressed further, so it may lose a few points.
+The score that matters to me is the one at home: my benchmark on my card, with the compressed file that fits. The online one is the same benchmark, but the model ran on OpenRouter's servers, less compressed.
 
 | Model | File | At home | Online | Reads, tokens/s | Writes, tokens/s | Electricity, $ per million | OpenRouter, $ per million |
 |---|---|--:|--:|--:|--:|--:|--:|
-| Qwen4 35B A3B | UD-IQ2\_S, 14.0 GB, 128k context | – | 97.2 | **200** | **29** | ~0.69 | 0.15 |
-| Inkling 2 Mini | UD-Q3\_K\_XL, 13.6 GB, 256k context | – | 96.2 | – | ~30 | ~0.66 | 0.10 |
-| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12.9 GB, 64k context | – | 71.4 | – | **28** | ~0.71 | 0.19 |
-| gpt-oss-20b | MXFP4, 128k context | – | – | – | **24** | ~0.83 | 0.13 |
-| Flint 1.1 | UD-IQ3\_XXS, 14.6 GB, 93k context | – | – | – | ~45 | ~0.44 | free |
-| Qwen3.6 35B A3B | UD-Q3\_K\_S, 15.4 GB, 64k context | – | – | – | ~40 | ~0.50 | 0.90 |
-| LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14.9 GB, 107k context | – | – | – | ~34 | ~0.58 | 0.70 |
-| Qwen3.5-35B-A3B | Q3\_K\_S, 15.3 GB, 73k context | – | – | – | ~34 | ~0.58 | 1.00 |
-| GLM 4.7 Flash | UD-Q2\_K\_XL, 11.9 GB, 75k context | – | – | – | ~29 | ~0.69 | 0.40 |
+| Qwen4 35B A3B | UD-IQ2\_S, 14.0 GB, 128k context | to be tested | 97.2 | **200** | **29** | ~0.69 | 0.15 |
+| Inkling 2 Mini | UD-Q3\_K\_XL, 13.6 GB, 256k context | to be tested | 96.2 | – | ~30 | ~0.66 | 0.10 |
+| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12.9 GB, 64k context | to be tested | 71.4 | – | **28** | ~0.71 | 0.19 |
+| gpt-oss-20b | MXFP4, 128k context | to be tested | – | – | **24** | ~0.83 | 0.13 |
+| Flint 1.1 | UD-IQ3\_XXS, 14.6 GB, 93k context | to be tested | – | – | ~45 | ~0.44 | free |
+| Qwen3.6 35B A3B | UD-Q3\_K\_S, 15.4 GB, 64k context | to be tested | – | – | ~40 | ~0.50 | 0.90 |
+| LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14.9 GB, 107k context | to be tested | – | – | ~34 | ~0.58 | 0.70 |
+| Qwen3.5-35B-A3B | Q3\_K\_S, 15.3 GB, 73k context | to be tested | – | – | ~34 | ~0.58 | 1.00 |
+| GLM 4.7 Flash | UD-Q2\_K\_XL, 11.9 GB, 75k context | to be tested | – | – | ~29 | ~0.69 | 0.40 |
 
 Bold speeds were measured on my PC, ~ marks an estimate. Costs are for one million tokens written. Home scores will arrive with the first round on my PC.
 
@@ -104,19 +122,21 @@ Whenever I change watts, driver or engine I run the same measurement again. The 
 
 | Date | Model | Configuration | Reads, tokens/s | Writes, tokens/s | Card W | °C | $ per million |
 |---|---|---|--:|--:|--:|--:|--:|
-| 2026-12-26 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710, reading only, card cool | 547 (2.0k) | – | – | – | – |
-| 2026-12-25 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710 | 200 (10.8k) | **29.0** | – | – | ~0.69 |
-| 2026-12-25 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710, with MTP drafts, not worth it here | 156 (10.8k) | 26.2 | – | – | ~0.76 |
-| 2026-12-25 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp | – | 38.0 | – | – | ~0.52 |
-| 2026-12-25 | gpt-oss-20b | MXFP4, 150 W, driver 539.41, llama.cpp | – | 24.0 | – | – | ~0.83 |
-| 2026-12-25 | Gemma 4 26B A4B | UD-Q3\_K\_XL, 150 W, driver 539.41, llama.cpp | – | 28.0 | – | – | ~0.71 |
-| 2026-12-15 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046, before the driver change | 597 (6.6k) | 46.4 | – | – | ~0.43 |
-| 2026-12-15 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp b13046, same test, with the driver needed for gaming | 588 (6.6k) | 36.4 | – | – | ~0.55 |
-| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 125 W, driver 582.99, llama.cpp b13046, card at 1012 MHz | 534 (512), 505 (7.9k) | 40.5 | 110 | 66 | ~0.43 |
-| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046, after ten minutes of work, slowed down by heat | 212 (7.9k), 134 (33.3k), 106 (65.5k) | 24.5 | 66 | 80 | ~0.52 |
-| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046 | 622 (512) | **50.0** | 152 | 58 | ~0.45 |
-| 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046, official build, card at 1012 MHz | 115 (512) | **10.1** | – | 77 | ~1.91 |
-| 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046, built for the P100, card at 1012 MHz | 125 (512) | 10.0 | – | 72 | ~1.93 |
+| 2026-12-26 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Reading only, card cool | 547 (2.0k) | – | – | – | – |
+| 2026-12-25 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710<br>Reasoning not recorded, MTP off, 128k context, KV q8\_0, partial flash attention | 200 (10.8k) | **29.0** | – | – | ~0.69 |
+| 2026-12-25 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710<br>Reasoning not recorded, MTP, 2 tokens (50% accepted), 128k context, KV q8\_0, partial flash attention<br>MTP is not worth it here | 156 (10.8k) | 26.2 | – | – | ~0.76 |
+| 2026-12-25 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp<br>Reasoning not recorded, MTP off, 64k context, KV q8\_0, flash attention, temperature 0.6, top-p 0.95, top-k 20, min-p 0.05 | – | 38.0 | – | – | ~0.52 |
+| 2026-12-25 | gpt-oss-20b | MXFP4, 150 W, driver 539.41, llama.cpp<br>Reasoning not recorded, MTP off, 128k context, KV q8\_0, flash attention, temperature 1 | – | 24.0 | – | – | ~0.83 |
+| 2026-12-25 | Gemma 4 26B A4B | UD-Q3\_K\_XL, 150 W, driver 539.41, llama.cpp<br>Reasoning not recorded, MTP off, 64k context, KV q8\_0, flash attention, temperature 1, top-p 0.95, top-k 64 | – | 28.0 | – | – | ~0.71 |
+| 2026-12-15 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp b13046<br>Reasoning off, MTP off, 64k context, KV q8\_0, flash attention, temperature 0<br>Gaming driver, model just loaded | 452 (6.6k) | 31.3 | – | – | ~0.64 |
+| 2026-12-15 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp b13046<br>Reasoning off, MTP off, 64k context, KV q8\_0, flash attention, temperature 0<br>Gaming driver, twenty minutes later | 599 (6.6k) | 39.2 | – | – | ~0.51 |
+| 2026-12-15 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp b13046<br>Reasoning off, MTP off, 64k context, KV q8\_0, flash attention, temperature 0<br>Same test, with the driver needed for gaming | 588 (6.6k) | 36.4 | – | – | ~0.55 |
+| 2026-12-14 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046<br>Reasoning off, MTP off, 64k context, KV q8\_0, flash attention, temperature 0<br>Before the driver change | 597 (6.6k) | 46.4 | – | – | ~0.43 |
+| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 125 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Card at 1012 MHz | 534 (512), 505 (7.9k) | 40.5 | 110 | 66 | ~0.43 |
+| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046<br>Reasoning not recorded, MTP off, 64k context, KV q8\_0, flash attention<br>After ten minutes of work, slowed down by heat | 212 (7.9k), 134 (33.3k), 106 (65.5k) | 24.5 | 66 | 80 | ~0.52 |
+| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention | 622 (512) | **50.0** | 152 | 58 | ~0.45 |
+| 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Official build, card at 1012 MHz | 115 (512) | **10.1** | – | 77 | ~1.91 |
+| 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Built for the P100, card at 1012 MHz | 125 (512) | 10.0 | – | 72 | ~1.93 |
 
 ## The tests
 
