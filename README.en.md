@@ -2,7 +2,7 @@
 
 [Italiano](README.md)
 
-Which AI model is actually worth it, if you write to it in Italian? 181 tests on everyday things: dictated messages, long projects, code, trips on the tightest budget, jokes to get. Same questions for every model, marked by a program. The questions are in Italian; ten of them have an English twin.
+Which AI model is worth it if you write to it in Italian, online and at home on a Tesla P100? 181 tests on everyday things: dictated messages, long projects, code, trips on the tightest budget, jokes to get. Same questions for every model, marked by a program. The questions are in Italian; ten of them have an English twin.
 
 **[Open the results site](https://marcoperazzolo.github.io/perabench/?lang=en)**
 
@@ -53,6 +53,58 @@ Which AI model is actually worth it, if you write to it in Italian? 181 tests on
 | LFM2.5-24B-A2B | 57 | 22 | 34 | 100 | 13 | 0 | 36 | 65 | 57 | 96 | 92 | 0 | – | – | – | – | – |
 
 </details>
+
+## On a Tesla P100
+
+Which open models fit and how fast they run. Both scores are on the same tests: at home the model is compressed further, so it may lose a few points.
+
+| Model | File | At home | Online | Tokens/s |
+|---|---|--:|--:|--:|
+| Qwen4 35B A3B | UD-IQ2\_S, 14.0 GB, 128k context | – | 97.2 | **29** |
+| Inkling 2 Mini | UD-Q3\_K\_XL, 13.6 GB, 256k context | – | 96.2 | ~30 |
+| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12.9 GB, 64k context | – | 71.4 | **28** |
+| gpt-oss-20b | MXFP4, 128k context | – | – | **24** |
+| Flint 1.1 | UD-IQ3\_XXS, 14.6 GB, 93k context | – | – | ~45 |
+| Qwen3.6 35B A3B | UD-Q3\_K\_S, 15.4 GB, 64k context | – | – | ~40 |
+| LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14.9 GB, 107k context | – | – | ~34 |
+| Qwen3.5-35B-A3B | Q3\_K\_S, 15.3 GB, 73k context | – | – | ~34 |
+| GLM 4.7 Flash | UD-Q2\_K\_XL, 11.9 GB, 75k context | – | – | ~29 |
+
+Bold speeds were measured on my PC, the ones with ~ are estimates. Home scores will arrive with the first round on my PC.
+
+<details><summary>With two P100s</summary>
+
+Only one is installed so far: these are all estimates.
+
+| Model | File | At home | Online | Tokens/s |
+|---|---|--:|--:|--:|
+| Qwen4 35B A3B | UD-Q6\_K, 29.2 GB, 112k context | – | 97.2 | ~20 |
+| Inkling 2 Mini | UD-Q4\_K\_XL, 17.6 GB, 256k context | – | 96.2 | ~26 |
+| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21.2 GB, 256k context | – | 71.4 | ~21 |
+| Flint 1.1 | UD-Q4\_K\_XL, 25.1 GB, 256k context | – | – | ~39 |
+| Qwen3 Coder Next | UD-IQ3\_S, 29.7 GB, 79k context | – | – | ~32 |
+| LFM2.5-24B-A2B | UD-Q5\_K\_XL, 17.9 GB, 125k context | – | – | ~31 |
+| Qwen3.6 35B A3B | UD-Q6\_K, 29.3 GB, 130k context | – | – | ~29 |
+| Mistral 5 Nano | UD-IQ2\_XXS, 26.8 GB, 256k context | – | – | ~27 |
+| Nemotron 3 Nano Omni | UD-Q5\_K\_S, 24.8 GB, 250k context | – | – | ~25 |
+| Qwen3.5-35B-A3B | Q6\_K, 28.9 GB, 171k context | – | – | ~25 |
+| Nemotron 3.5 Lightning | UD-Q4\_K\_XL, 25.5 GB, 256k context | – | – | ~24 |
+| gpt-oss-20b | UD-Q8\_K\_XL, 13.2 GB, 128k context | – | – | ~23 |
+| GLM 4.7 Flash | UD-Q6\_K\_XL, 26.2 GB, 82k context | – | – | ~18 |
+
+</details>
+
+### My setup
+
+- **Card:** NVIDIA Tesla P100 PCIe, 16 GB HBM2, one installed, two later on
+- **Power limit:** 150 W, 125 W each with two
+- **CPU:** Intel Core i5-6500
+- **Motherboard:** ASRock B150M Pro4
+- **RAM:** 16 GB DDR4
+- **Disk:** SATA SSD, 240 GB
+- **Power supply:** Corsair VS650, 650 W
+- **System:** Windows 11
+- **Engine:** llama.cpp b13710, CUDA 12
 
 ## The tests
 

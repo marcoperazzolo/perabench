@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-mDoaqqMibKyznkoeaIvLxqcbg/x2FyehgbMXqOA/k4U='; script-src 'sha256-KMcgkiHBnEDMRvGMPA4C7cnHU1fDQALpE6gkNB7J3JY='; connect-src https://api.github.com https://openrouter.ai; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-mDoaqqMibKyznkoeaIvLxqcbg/x2FyehgbMXqOA/k4U='; script-src 'sha256-Qf3abWPTS+GixMm+0T7oBe2f3fo4Di3OVni7txe/Xas='; connect-src https://api.github.com https://openrouter.ai; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>PeraBench, area privata</title>
@@ -117,7 +117,7 @@ ol.passi { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 8px; }
 <dialog id="conferma"></dialog>
 <script>
 "use strict";
-const D = {"repo":"marcoperazzolo/perabench-privato","casa":"https://github.com/marcoperazzolo/perabench-privato","lavoro":"prova-modelli.yml","segreto":"OPENROUTER_API_KEY","sito":"CHIAVE_SITO","api":"2026-03-10","tetto":4.0,"finalisti":4,"perche":{"Credito finito":"credito","Chiave rifiutata":"chiave","Spesa massima raggiunta":"tetto","Qualche modello non ha finito":"parziale"},"gruppi":{"p100":["qwen/qwen4-35b-a3b","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","google/gemma-4-26b-a4b-it","google/gemma-4-31b-it","openai/gpt-oss-20b","z-ai/glm-4.7-flash","liquid/lfm-2.5-24b-a2b","qwen/qwen3.8-27b","prism-ml/ternary-bonsai-2-27b","qwen/qwen3.6-35b-a3b","meta/muse-glimmer-1.5","mistralai/mistral-5-nano","recursive/flint-v1.1:free"],"nuovi":["mistralai/mistral-5-nano","meta/muse-glimmer-1.5","radixark/daisyrose-27b","recursive/flint-v1.1"],"aperti":["deepseek/deepseek-v4.1-flash-1214","moonshotai/kimi-k3.1-pro","z-ai/glm-5.4","mistralai/mistral-5-flash","mistralai/mistral-5-nano","tencent/hy4-flash","z-ai/glm-5.3-flash"],"economici":["qwen/qwen4-35b-a3b","deepseek/deepseek-v4.1-flash-1214","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","tencent/hy4-flash","mistralai/mistral-5-nano"],"gratis":["google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","nvidia/nemotron-3.5-lightning:free","recursive/flint-v1.1:free","z-ai/glm-5.3:free"],"frontiera":["anthropic/claude-opus-5.6","anthropic/claude-sonnet-5.6","openai/gpt-6.3-astra","openai/gpt-6.2-sol","google/gemini-4-neon","google/gemini-helium"]},"prove":[68,113],"token":[[519513,205600],[674153,337900]]};
+const D = {"repo":"marcoperazzolo/perabench-privato","casa":"https://github.com/marcoperazzolo/perabench-privato","lavori":{"online":"prova-modelli.yml","casa":"prova-in-casa.yml"},"segreto":"OPENROUTER_API_KEY","sito":"CHIAVE_SITO","api":"2026-03-10","tetto":4.0,"finalisti":4,"perche":{"Credito finito":"credito","Chiave rifiutata":"chiave","Spesa massima raggiunta":"tetto","Qualche modello non ha finito":"parziale","Modello spento in casa":"spento"},"gruppi":{"p100":["qwen/qwen4-35b-a3b","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","google/gemma-4-26b-a4b-it","google/gemma-4-31b-it","openai/gpt-oss-20b","z-ai/glm-4.7-flash","liquid/lfm-2.5-24b-a2b","qwen/qwen3.8-27b","prism-ml/ternary-bonsai-2-27b","qwen/qwen3.6-35b-a3b","meta/muse-glimmer-1.5","mistralai/mistral-5-nano","recursive/flint-v1.1:free"],"nuovi":["mistralai/mistral-5-nano","meta/muse-glimmer-1.5","radixark/daisyrose-27b","recursive/flint-v1.1"],"aperti":["deepseek/deepseek-v4.1-flash-1214","moonshotai/kimi-k3.1-pro","z-ai/glm-5.4","mistralai/mistral-5-flash","mistralai/mistral-5-nano","tencent/hy4-flash","z-ai/glm-5.3-flash"],"economici":["qwen/qwen4-35b-a3b","deepseek/deepseek-v4.1-flash-1214","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","tencent/hy4-flash","mistralai/mistral-5-nano"],"gratis":["google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","nvidia/nemotron-3.5-lightning:free","recursive/flint-v1.1:free","z-ai/glm-5.3:free"],"frontiera":["anthropic/claude-opus-5.6","anthropic/claude-sonnet-5.6","openai/gpt-6.3-astra","openai/gpt-6.2-sol","google/gemini-4-neon","google/gemini-helium"]},"prove":[68,113],"token":[[519513,205600],[674153,337900]],"ore":[2.8555555555555556,4.6930555555555555]};
 const GITHUB = "https://api.github.com", OPENROUTER = "https://openrouter.ai/api/v1";
 const $ = (s) => document.querySelector(s);
 
@@ -147,7 +147,9 @@ const TESTI = {
     dove: (l) => ["Si crea su ", l("OpenRouter"), ": «Create key», e metti un limite di spesa."], salva: "Controlla e salva", cancella: "Cancella la chiave", cancella_si: "Cancellare la chiave salvata? I giri non partono più finché non ne metti un'altra.",
     non_chiave: "Non sembra una chiave di OpenRouter: comincia con «sk-or-».", rifiutata: "OpenRouter non riconosce questa chiave.", tolta: "Cancellata.",
     messa: (c) => "Funziona, ed è salvata." + (c === null ? " Non ha un limite di spesa: conviene metterlo su OpenRouter." : " Le restano " + c + "."),
-    giro: "Nuovo giro", quali: "Quali modelli", gruppi: { p100: "Per il PC di casa", nuovi: "Nuovi per il PC di casa", aperti: "Aperti, i più grandi", economici: "Economici", gratis: "Gratis", frontiera: "I più bravi in assoluto" }, io: "Li scelgo io",
+    dove_giro: "Dove", dovi: { online: "Online", casa: "Sul PC di casa" }, casa_sotto: "Prova il modello acceso adesso sul PC, quello con la P100. È gratis.", casa_spiega: { veloce: (v, a, o) => v + " prove, circa " + o + " ore.", completo: (v, a, o) => "Tutte le " + (v + a) + " prove, circa " + o + " ore." },
+    casa_conferma: "Parte sul PC di casa, col modello acceso adesso. Non costa niente. Lo avvio?", casa_partito: "Mandato al PC di casa. Puoi chiudere la pagina: va avanti da solo.", casa_coda: "aspetta il PC di casa", casa_aspetta: "Comincia da solo quando il PC è acceso e collegato. Dopo 24 ore senza PC si annulla.",
+    giro: "Nuovo giro", quali: "Quali modelli", gruppi: { p100: "Adatti alla P100", nuovi: "Nuovi, adatti alla P100", aperti: "Aperti, i più grandi", economici: "Economici", gratis: "Gratis", frontiera: "I più bravi in assoluto" }, io: "Li scelgo io",
     cerca: "Cerca un modello", cerca_es: "per esempio qwen, gpt, gemma", prezzo: (a, b) => a + " / " + b + " $", prezzi: "Accanto c'è il prezzo di un milione di token: letti / scritti.", togli: "Togli", nessuno: "Nessun modello con questo nome.", vuoto: "Adesso non c'è nessun modello nuovo da provare.",
     modo: "Quanto a fondo", modi: { automatico: "Automatico", veloce: "Veloce", completo: "Completo" },
     spiega: { automatico: (v, a, f) => v + " prove a tutti, poi le altre " + a + " solo ai " + f + " migliori.", veloce: (v) => "Solo le " + v + " prove che distinguono meglio.", completo: (v, a) => "Tutte le " + (v + a) + " prove a ogni modello." },
@@ -157,7 +159,7 @@ const TESTI = {
     giri: "I giri", nessun_giro: "Ancora nessun giro.", stati: { queued: "in coda", in_progress: "in corso", success: "finito", failure: "non riuscito", cancelled: "fermato", timed_out: "tempo scaduto" }, da: (m) => "da " + m, in: (m) => "in " + m, min: (m) => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + m % 60 + " min",
     vedi: "Dettagli", ferma: "Ferma", ferma_si: "Fermare questo giro? Le prove già fatte restano salvate.", fermo: "Si sta fermando.", sito: "Quando un giro finisce, il sito si aggiorna da solo in pochi minuti.",
     perche: { credito: ["credito finito", (l) => ["Ricarica su ", l("OpenRouter"), ", oppure alza il limite della chiave. Poi rilancia lo stesso giro: riparte da dove era arrivato."]], chiave: ["chiave rifiutata", () => ["OpenRouter non accetta la chiave: salvane una nuova qui sopra e rilancia."]],
-      tetto: ["spesa massima raggiunta", () => ["Rilancia lo stesso giro: riparte da dove era arrivato."]], parziale: ["finito in parte", () => ["Qualche modello non ha risposto a tutto. Rilancia lo stesso giro: fa solo quello che manca."]] },
+      tetto: ["spesa massima raggiunta", () => ["Rilancia lo stesso giro: riparte da dove era arrivato."]], parziale: ["finito in parte", () => ["Qualche modello non ha risposto a tutto. Rilancia lo stesso giro: fa solo quello che manca."]], spento: ["modello spento", () => ["Sul PC di casa non risponde nessun modello: accendilo e rilancia."]] },
     rete: "Non riesco a collegarmi: controlla Internet e riprova.", errori: { 401: "GitHub non riconosce il codice: forse è scaduto. Creane uno nuovo.", 403: "Al codice manca un permesso: rifallo dal collegamento qui sotto, che li mette già giusti.", 404: "Il codice non vede la repo: quando lo crei, scegli «" + D.repo.split("/")[1] + "»." }, altro: (n, m) => "GitHub risponde con un errore (" + n + "): " + m,
     fondo: "Codice e chiave restano solo nella memoria di questa pagina e vanno solo a GitHub e a OpenRouter. Quando la chiudi spariscono.", dollari: (x) => x + " $",
   },
@@ -172,7 +174,9 @@ const TESTI = {
     dove: (l) => ["Create it on ", l("OpenRouter"), ": \"Create key\", and set a spending limit."], salva: "Check and save", cancella: "Delete the key", cancella_si: "Delete the saved key? Rounds won't start until you add another one.",
     non_chiave: "This doesn't look like an OpenRouter key: it starts with \"sk-or-\".", rifiutata: "OpenRouter doesn't recognise this key.", tolta: "Deleted.",
     messa: (c) => "It works, and it is saved." + (c === null ? " It has no spending limit: better set one on OpenRouter." : " It has " + c + " left."),
-    giro: "New round", quali: "Which models", gruppi: { p100: "For the home PC", nuovi: "New ones for the home PC", aperti: "Open, the biggest", economici: "Cheap", gratis: "Free", frontiera: "The very best" }, io: "I'll choose them",
+    dove_giro: "Where", dovi: { online: "Online", casa: "On the home PC" }, casa_sotto: "It tests the model running right now on the PC with the P100. It's free.", casa_spiega: { veloce: (v, a, o) => v + " tests, about " + o + " hours.", completo: (v, a, o) => "All " + (v + a) + " tests, about " + o + " hours." },
+    casa_conferma: "It starts on the home PC, on the model running right now. It costs nothing. Go ahead?", casa_partito: "Sent to the home PC. You can close the page: it carries on by itself.", casa_coda: "waiting for the home PC", casa_aspetta: "It starts by itself once the PC is on and connected. After 24 hours without the PC it is cancelled.",
+    giro: "New round", quali: "Which models", gruppi: { p100: "Fit for the P100", nuovi: "New, fit for the P100", aperti: "Open, the biggest", economici: "Cheap", gratis: "Free", frontiera: "The very best" }, io: "I'll choose them",
     cerca: "Search for a model", cerca_es: "for example qwen, gpt, gemma", prezzo: (a, b) => "$" + a + " / " + b, prezzi: "Next to each name: the price of a million tokens, read / written.", togli: "Remove", nessuno: "No model with this name.", vuoto: "There is no new model to test right now.",
     modo: "How thorough", modi: { automatico: "Automatic", veloce: "Quick", completo: "Full" },
     spiega: { automatico: (v, a, f) => v + " tests for every model, then the other " + a + " only for the best " + f + ".", veloce: (v) => "Only the " + v + " tests that tell models apart best.", completo: (v, a) => "All " + (v + a) + " tests for every model." },
@@ -182,12 +186,12 @@ const TESTI = {
     giri: "Rounds", nessun_giro: "No rounds yet.", stati: { queued: "queued", in_progress: "running", success: "finished", failure: "failed", cancelled: "stopped", timed_out: "timed out" }, da: (m) => "for " + m, in: (m) => "in " + m, min: (m) => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + m % 60 + " min",
     vedi: "Details", ferma: "Stop", ferma_si: "Stop this round? The tests already taken stay saved.", fermo: "Stopping.", sito: "When a round finishes, the site updates by itself within minutes.",
     perche: { credito: ["out of credit", (l) => ["Top up on ", l("OpenRouter"), ", or raise the key's limit. Then start the same round again: it picks up where it stopped."]], chiave: ["key refused", () => ["OpenRouter doesn't accept the key: save a new one above and start again."]],
-      tetto: ["spending cap reached", () => ["Start the same round again: it picks up where it stopped."]], parziale: ["partly finished", () => ["Some model didn't answer everything. Start the same round again: it only does what's missing."]] },
+      tetto: ["spending cap reached", () => ["Start the same round again: it picks up where it stopped."]], parziale: ["partly finished", () => ["Some model didn't answer everything. Start the same round again: it only does what's missing."]], spento: ["model off", () => ["No model answers on the home PC: turn it on and start again."]] },
     rete: "I can't connect: check your Internet and try again.", errori: { 401: "GitHub doesn't recognise the token: it may have expired. Create a new one.", 403: "The token is missing a permission: create it again from the link below, which sets them correctly.", 404: "The token can't see the repository: when you create it, choose \"" + D.repo.split("/")[1] + "\"." }, altro: (n, m) => "GitHub answered with an error (" + n + "): " + m,
     fondo: "Token and key stay only in this page's memory and go only to GitHub and OpenRouter. They are gone when you close it.", dollari: (x) => "$" + x,
   },
 };
-const S = { lingua: "it", codice: "", segreti: {}, giri: [], perche: {}, elenco: null, gruppo: "p100", scelti: [], cerca: "", modo: "automatico", tetto: D ? D.tetto : 3, esiti: {}, aperta: false };
+const S = { lingua: "it", dove: "online", modoCasa: "veloce", codice: "", segreti: {}, giri: [], perche: {}, elenco: null, gruppo: "p100", scelti: [], cerca: "", modo: "automatico", tetto: D ? D.tetto : 3, esiti: {}, aperta: false };
 const T = () => TESTI[S.lingua];
 const num = (x, c = 2) => x.toLocaleString(S.lingua, { minimumFractionDigits: c, maximumFractionDigits: c });
 const soldi = (x) => T().dollari(num(x));
@@ -288,7 +292,10 @@ async function leggiSegreti() {
   const r = await github("GET", "secrets?per_page=100");
   S.segreti = Object.fromEntries(r.secrets.map((s) => [s.name, s.updated_at]));
 }
-const leggiGiri = async () => { S.giri = (await github("GET", "workflows/" + D.lavoro + "/runs?per_page=8")).workflow_runs; };
+const leggiGiri = async () => {
+  const tutti = await Promise.all(Object.values(D.lavori).map((l) => github("GET", "workflows/" + l + "/runs?per_page=8")));
+  S.giri = tutti.flatMap((r) => r.workflow_runs).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 8);
+};
 /* Se un giro è rimasto a metà, il perché sta nei nomi dei suoi passi. Si chiede una volta sola, e se non si riesce la lista resta com'è. */
 async function leggiPerche() {
   const nuovi = S.giri.filter((g) => finito(g) && g.conclusion !== "cancelled" && !(g.id in S.perche));
@@ -420,23 +427,41 @@ async function avvia() {
   if (!quali.length) throw new Error(S.gruppo ? T().vuoto : T().scegli);
   if (!(S.tetto >= 0.1 && S.tetto <= 100)) throw new Error(T().tetto_male);
   if (!await chiedi(T().conferma(quali.length, soldi(S.tetto)), T().si)) return di("giro", "");
-  await github("POST", "workflows/" + D.lavoro + "/dispatches", { ref: "main", inputs: { gruppo: S.gruppo || "p100", modelli: S.gruppo ? "" : quali.join(","), modo: S.modo, spesa_massima: String(S.tetto) } });
+  await github("POST", "workflows/" + D.lavori.online + "/dispatches", { ref: "main", inputs: { gruppo: S.gruppo || "p100", modelli: S.gruppo ? "" : quali.join(","), modo: S.modo, spesa_massima: String(S.tetto) } });
   di("giro", T().partito, "bene");
   setTimeout(aggiorna, 2500);
 }
+async function avviaCasa() {
+  if (!await chiedi(T().casa_conferma, T().si)) return di("giro", "");
+  await github("POST", "workflows/" + D.lavori.casa + "/dispatches", { ref: "main", inputs: { modo: S.modoCasa } });
+  di("giro", T().casa_partito, "bene");
+  setTimeout(aggiorna, 2500);
+}
+/* Un gruppo di tasti dove uno solo è premuto. */
+const scelte = (nome, voci, scelto, prendi) => h("div", { class: "scelte", role: "group", "aria-label": nome }, Object.entries(voci).map(([k, t]) => h("button", { type: "button", "aria-pressed": String(k === scelto), onclick: () => { delete S.esiti.giro; prendi(k); disegna(); } }, t)));
+const campoDove = () => h("div", { class: "campo" }, T().dove_giro, scelte(T().dove_giro, T().dovi, S.dove, (k) => { S.dove = k; }), S.dove === "casa" ? h("small", {}, T().casa_sotto) : null);
+function riquadroCasa() {
+  const tasto = h("button", { class: "primo", type: "button", onclick: () => fai("giro", tasto, avviaCasa) }, T().avvia), [v, a] = D.prove, ore = D.ore[0] + (S.modoCasa === "completo" ? D.ore[1] : 0);
+  const modi = Object.fromEntries(Object.keys(T().casa_spiega).map((m) => [m, T().modi[m]]));
+  return h("section", { id: "giro" }, h("h2", {}, T().giro), h("div", { class: "gruppo-campi", style: { "margin-top": "14px" } }, campoDove(),
+    h("div", { class: "campo" }, T().modo, scelte(T().modo, modi, S.modoCasa, (k) => { S.modoCasa = k; }), h("small", {}, T().casa_spiega[S.modoCasa](v, a, Math.round(ore)))), tasto, esito("giro")));
+}
 function riquadroGiro() {
+  if (S.dove === "casa") return riquadroCasa();
   const tasto = h("button", { class: "primo", type: "button", onclick: () => fai("giro", tasto, avvia) }, T().avvia);
-  return h("section", { id: "giro" }, h("h2", {}, T().giro), h("div", { class: "gruppo-campi", style: { "margin-top": "14px" } },
+  return h("section", { id: "giro" }, h("h2", {}, T().giro), h("div", { class: "gruppo-campi", style: { "margin-top": "14px" } }, campoDove(),
     h("label", {}, T().quali, h("select", { onchange: (e) => { S.gruppo = e.target.value; disegna(); } }, Object.entries(D.gruppi).map(([g, m]) => h("option", { value: g, selected: g === S.gruppo }, (T().gruppi[g] || g) + " (" + m.length + ")")), h("option", { value: "", selected: !S.gruppo }, T().io)), h("small", { id: "nomi" })),
     S.gruppo ? null : cercatore(),
-    h("div", { class: "campo" }, T().modo, h("div", { class: "scelte", role: "group", "aria-label": T().modo }, Object.entries(T().modi).map(([m, t]) => h("button", { type: "button", "aria-pressed": String(m === S.modo), onclick: () => { S.modo = m; disegna(); } }, t))), h("small", { id: "spiega" })),
+    h("div", { class: "campo" }, T().modo, scelte(T().modo, T().modi, S.modo, (k) => { S.modo = k; }), h("small", { id: "spiega" })),
     h("label", {}, T().tetto, h("span", { class: "dollari" }, h("input", { type: "number", inputmode: "decimal", min: "0.1", max: "100", step: "0.1", value: S.tetto, oninput: (e) => { S.tetto = Number(e.target.value); disegnaStima(); } }), "$"), h("small", {}, T().tetto_nota)),
     h("div", { class: "previsto", id: "stima" }), tasto, esito("giro")));
 }
 
 /* ---------- i giri fatti e in corso ---------- */
 const finito = (g) => g.status === "completed";
+const inCasa = (g) => /^Casa: /.test(g.display_title || "");
 function titolo(g) {
+  if (inCasa(g)) return T().dovi.casa + " · " + (T().modi[g.display_title.slice(6)] || g.display_title.slice(6));
   const m = /^Prova: (.*), (\w+)$/.exec(g.display_title || "");
   return m ? (T().gruppi[m[1]] || m[1].split(",").map((x) => x.trim().split("/").pop()).join(", ")) + " · " + (T().modi[m[2]] || m[2]) : g.display_title;
 }
@@ -444,8 +469,8 @@ function rigaGiro(g) {
   const stato = finito(g) ? g.conclusion : g.status === "in_progress" ? "in_progress" : "queued", minuti = Math.max(0, Math.round((new Date(finito(g) ? g.updated_at : Date.now()) - new Date(g.run_started_at || g.created_at)) / 60000));
   const perche = T().perche[S.perche[g.id]];
   return h("div", { class: "giro" }, h("b", { class: finito(g) ? "" : "vivo" }, titolo(g)),
-    h("p", {}, [perche ? perche[0] : T().stati[stato] || stato, stato === "queued" ? null : (finito(g) ? T().in : T().da)(T().min(minuti)), quando(g.created_at)].filter(Boolean).join(" · ")),
-    perche ? h("p", {}, perche[1](fuori("https://openrouter.ai/settings/credits"))) : null,
+    h("p", {}, [perche ? perche[0] : stato === "queued" && inCasa(g) ? T().casa_coda : T().stati[stato] || stato, stato === "queued" ? null : (finito(g) ? T().in : T().da)(T().min(minuti)), quando(g.created_at)].filter(Boolean).join(" · ")),
+    stato === "queued" && inCasa(g) ? h("p", {}, T().casa_aspetta) : null, perche ? h("p", {}, perche[1](fuori("https://openrouter.ai/settings/credits"))) : null,
     h("div", { class: "file" }, finito(g) ? null : h("button", { class: "tasto", type: "button", onclick: (e) => fai("giri", e.currentTarget, async () => { if (!await chiedi(T().ferma_si, T().ferma, true)) return di("giri", ""); await github("POST", "runs/" + g.id + "/cancel"); di("giri", T().fermo); setTimeout(aggiorna, 4000); }) }, T().ferma),
       h("a", { class: "piccolo", href: D.casa + "/actions/runs/" + g.id, target: "_blank", rel: "noopener noreferrer" }, T().vedi)));
 }
