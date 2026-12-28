@@ -28,7 +28,7 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 | · | GLM 4.7 Flash | **61.5** | 10.9 | 0.23¢ | 55 s | yes |
 | · | LFM2.5-24B-A2B | **43.9** | 11.5 | 0.37¢ | 20 s | yes |
 
-± is the 90% margin of error. A dot marks a model that hasn't finished its round: its score can't be compared with the others. A dash in the cost column marks a model tested through a subscription or at home.
+± is the 90% margin of error. A dot marks a model that hasn't finished its round: its score can't be compared with the others. A dash in the cost column marks a model tested through a subscription. At home the cost is electricity.
 
 ### The finalists, on 181 tests
 
@@ -56,55 +56,67 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 ## On a Tesla P100
 
-Which open models fit and how fast they run. Both scores are on the same tests: at home the model is compressed further, so it may lose a few points.
+Which open models fit, how fast they run, and what it costs to make them write: electricity at home against the OpenRouter price. Both scores are on the same tests: at home the model is compressed further, so it may lose a few points.
 
-| Model | File | At home | Online | Tokens/s |
-|---|---|--:|--:|--:|
-| Qwen4 35B A3B | UD-IQ2\_S, 14.0 GB, 128k context | – | 97.2 | **29** |
-| Inkling 2 Mini | UD-Q3\_K\_XL, 13.6 GB, 256k context | – | 96.2 | ~30 |
-| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12.9 GB, 64k context | – | 71.4 | **28** |
-| gpt-oss-20b | MXFP4, 128k context | – | – | **24** |
-| Flint 1.1 | UD-IQ3\_XXS, 14.6 GB, 93k context | – | – | ~45 |
-| Qwen3.6 35B A3B | UD-Q3\_K\_S, 15.4 GB, 64k context | – | – | ~40 |
-| LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14.9 GB, 107k context | – | – | ~34 |
-| Qwen3.5-35B-A3B | Q3\_K\_S, 15.3 GB, 73k context | – | – | ~34 |
-| GLM 4.7 Flash | UD-Q2\_K\_XL, 11.9 GB, 75k context | – | – | ~29 |
+| Model | File | At home | Online | Reads, tokens/s | Writes, tokens/s | Electricity, $ per million | OpenRouter, $ per million |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Qwen4 35B A3B | UD-IQ2\_S, 14.0 GB, 128k context | – | 97.2 | **200** | **29** | ~0.69 | 0.15 |
+| Inkling 2 Mini | UD-Q3\_K\_XL, 13.6 GB, 256k context | – | 96.2 | – | ~30 | ~0.66 | 0.10 |
+| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12.9 GB, 64k context | – | 71.4 | – | **28** | ~0.71 | 0.19 |
+| gpt-oss-20b | MXFP4, 128k context | – | – | – | **24** | ~0.83 | 0.13 |
+| Flint 1.1 | UD-IQ3\_XXS, 14.6 GB, 93k context | – | – | – | ~45 | ~0.44 | free |
+| Qwen3.6 35B A3B | UD-Q3\_K\_S, 15.4 GB, 64k context | – | – | – | ~40 | ~0.50 | 0.90 |
+| LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14.9 GB, 107k context | – | – | – | ~34 | ~0.58 | 0.70 |
+| Qwen3.5-35B-A3B | Q3\_K\_S, 15.3 GB, 73k context | – | – | – | ~34 | ~0.58 | 1.00 |
+| GLM 4.7 Flash | UD-Q2\_K\_XL, 11.9 GB, 75k context | – | – | – | ~29 | ~0.69 | 0.40 |
 
-Bold speeds were measured on my PC, the ones with ~ are estimates. Home scores will arrive with the first round on my PC.
+Bold speeds were measured on my PC, ~ marks an estimate. Costs are for one million tokens written. Home scores will arrive with the first round on my PC.
+
+The cost at home is the electricity of the whole PC, not just the card: about 213 W at the wall while working, including what my power supply wastes. At €0.31 per kWh, the average for Italian households according to Eurostat in early 2026, taxes included. It is an estimate until I measure it at the wall.
 
 <details><summary>With two P100s</summary>
 
 Only one is installed so far: these are all estimates.
 
-| Model | File | At home | Online | Tokens/s |
-|---|---|--:|--:|--:|
-| Qwen4 35B A3B | UD-Q6\_K, 29.2 GB, 112k context | – | 97.2 | ~20 |
-| Inkling 2 Mini | UD-Q4\_K\_XL, 17.6 GB, 256k context | – | 96.2 | ~26 |
-| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21.2 GB, 256k context | – | 71.4 | ~21 |
-| Flint 1.1 | UD-Q4\_K\_XL, 25.1 GB, 256k context | – | – | ~39 |
-| Qwen3 Coder Next | UD-IQ3\_S, 29.7 GB, 79k context | – | – | ~32 |
-| LFM2.5-24B-A2B | UD-Q5\_K\_XL, 17.9 GB, 125k context | – | – | ~31 |
-| Qwen3.6 35B A3B | UD-Q6\_K, 29.3 GB, 130k context | – | – | ~29 |
-| Mistral 5 Nano | UD-IQ2\_XXS, 26.8 GB, 256k context | – | – | ~27 |
-| Nemotron 3 Nano Omni | UD-Q5\_K\_S, 24.8 GB, 250k context | – | – | ~25 |
-| Qwen3.5-35B-A3B | Q6\_K, 28.9 GB, 171k context | – | – | ~25 |
-| Nemotron 3.5 Lightning | UD-Q4\_K\_XL, 25.5 GB, 256k context | – | – | ~24 |
-| gpt-oss-20b | UD-Q8\_K\_XL, 13.2 GB, 128k context | – | – | ~23 |
-| GLM 4.7 Flash | UD-Q6\_K\_XL, 26.2 GB, 82k context | – | – | ~18 |
+| Model | File | At home | Online | Reads, tokens/s | Writes, tokens/s | Electricity, $ per million | OpenRouter, $ per million |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Qwen4 35B A3B | UD-Q6\_K, 29.2 GB, 112k context | – | 97.2 | – | ~20 | ~1.16 | 0.15 |
+| Inkling 2 Mini | UD-Q4\_K\_XL, 17.6 GB, 256k context | – | 96.2 | – | ~26 | ~0.90 | 0.10 |
+| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21.2 GB, 256k context | – | 71.4 | – | ~21 | ~1.11 | 0.19 |
+| Flint 1.1 | UD-Q4\_K\_XL, 25.1 GB, 256k context | – | – | – | ~39 | ~0.60 | free |
+| Qwen3 Coder Next | UD-IQ3\_S, 29.7 GB, 79k context | – | – | – | ~32 | ~0.73 | 0.80 |
+| LFM2.5-24B-A2B | UD-Q5\_K\_XL, 17.9 GB, 125k context | – | – | – | ~31 | ~0.75 | 0.70 |
+| Qwen3.6 35B A3B | UD-Q6\_K, 29.3 GB, 130k context | – | – | – | ~29 | ~0.80 | 0.90 |
+| Mistral 5 Nano | UD-IQ2\_XXS, 26.8 GB, 256k context | – | – | – | ~27 | ~0.86 | 0.12 |
+| Nemotron 3 Nano Omni | UD-Q5\_K\_S, 24.8 GB, 250k context | – | – | – | ~25 | ~0.93 | free |
+| Qwen3.5-35B-A3B | Q6\_K, 28.9 GB, 171k context | – | – | – | ~25 | ~0.93 | 1.00 |
+| Nemotron 3.5 Lightning | UD-Q4\_K\_XL, 25.5 GB, 256k context | – | – | – | ~24 | ~0.97 | 0.16 |
+| gpt-oss-20b | UD-Q8\_K\_XL, 13.2 GB, 128k context | – | – | – | ~23 | ~1.01 | 0.13 |
+| GLM 4.7 Flash | UD-Q6\_K\_XL, 26.2 GB, 82k context | – | – | – | ~18 | ~1.29 | 0.40 |
 
 </details>
 
-### My setup
+**My setup.** One 16 GB Tesla P100, two later on, an Intel i5 and 16 GB of DDR4 RAM. The card is nearly all that matters: the whole model runs on it.
 
-- **Card:** NVIDIA Tesla P100 PCIe, 16 GB HBM2, one installed, two later on
-- **Power limit:** 150 W, 125 W each with two
-- **CPU:** Intel Core i5-6500
-- **Motherboard:** ASRock B150M Pro4
-- **RAM:** 16 GB DDR4
-- **Disk:** SATA SSD, 240 GB
-- **Power supply:** Corsair VS650, 650 W
-- **System:** Windows 11
-- **Engine:** llama.cpp b13710, CUDA 12
+## Performance log
+
+Whenever I change watts, driver or engine I run the same measurement again. The fastest configuration of each model is in bold. In brackets, how many tokens it read.
+
+| Date | Model | Configuration | Reads, tokens/s | Writes, tokens/s | Card W | °C | $ per million |
+|---|---|---|--:|--:|--:|--:|--:|
+| 2026-12-26 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710, reading only, card cool | 547 (2.0k) | – | – | – | – |
+| 2026-12-25 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710 | 200 (10.8k) | **29.0** | – | – | ~0.69 |
+| 2026-12-25 | Qwen4 35B A3B | UD-IQ2\_S, 150 W, driver 539.41, llama.cpp b13710, with MTP drafts, not worth it here | 156 (10.8k) | 26.2 | – | – | ~0.76 |
+| 2026-12-25 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp | – | 38.0 | – | – | ~0.52 |
+| 2026-12-25 | gpt-oss-20b | MXFP4, 150 W, driver 539.41, llama.cpp | – | 24.0 | – | – | ~0.83 |
+| 2026-12-25 | Gemma 4 26B A4B | UD-Q3\_K\_XL, 150 W, driver 539.41, llama.cpp | – | 28.0 | – | – | ~0.71 |
+| 2026-12-15 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046, before the driver change | 597 (6.6k) | 46.4 | – | – | ~0.43 |
+| 2026-12-15 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 539.41, llama.cpp b13046, same test, with the driver needed for gaming | 588 (6.6k) | 36.4 | – | – | ~0.55 |
+| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 125 W, driver 582.99, llama.cpp b13046, card at 1012 MHz | 534 (512), 505 (7.9k) | 40.5 | 110 | 66 | ~0.43 |
+| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046, after ten minutes of work, slowed down by heat | 212 (7.9k), 134 (33.3k), 106 (65.5k) | 24.5 | 66 | 80 | ~0.52 |
+| 2026-12-08 | Qwen3.8 35B A3B | APEX-I-MiniPlus, 150 W, driver 582.99, llama.cpp b13046 | 622 (512) | **50.0** | 152 | 58 | ~0.45 |
+| 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046, official build, card at 1012 MHz | 115 (512) | **10.1** | – | 77 | ~1.91 |
+| 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046, built for the P100, card at 1012 MHz | 125 (512) | 10.0 | – | 72 | ~1.93 |
 
 ## The tests
 
@@ -160,6 +172,7 @@ Whatever is published ends up in the text used to train new models. With questio
 ## Data
 
 - [risultati/voti.csv](risultati/voti.csv): scores test by test.
+- [risultati/prestazioni.csv](risultati/prestazioni.csv): performance log.
 - [dati.json](dati.json): all the numbers on the site.
 
 Fingerprint of this version's questions: `302cd5ca`. Two scores can be compared when the fingerprint is the same.
