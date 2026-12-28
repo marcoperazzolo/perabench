@@ -1,0 +1,113 @@
+# PeraBench
+
+[Italiano](README.md)
+
+Which AI model is actually worth it, if you write to it in Italian? 181 tests on everyday things: dictated messages, long projects, code, trips on the tightest budget, jokes to get. Same questions for every model, marked by a program. The questions are in Italian; ten of them have an English twin.
+
+**[Open the results site](https://marcoperazzolo.github.io/perabench/?lang=en)**
+
+## Results
+
+11 models tested. Questions version 1.2, updated on 28 December 2026. Score from 0 to 100 on the 50 tests that every model has taken.
+
+<a href="https://marcoperazzolo.github.io/perabench/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-en-scuro.svg"><img alt="Quality and cost of each model, with the Pareto line" src="grafici/costo-en-chiaro.svg" width="860"></picture></a>
+
+<a href="https://marcoperazzolo.github.io/perabench/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/classifica-en-scuro.svg"><img alt="Model ranking with the margin of error" src="grafici/classifica-en-chiaro.svg" width="860"></picture></a>
+
+| # | Model | Score | ± | Cost per test | Time per test | Open weights |
+|--:|---|--:|--:|--:|--:|:-:|
+| 1 | Qwen4 35B A3B | **97.2** | 3.4 | 0.062¢ | 12 s | yes |
+| 2 | Inkling 2 Mini | **96.2** | 3.6 | 0.13¢ | 20 s | yes |
+| 3 | Gemma 4 31B | **83.7** | 7.5 | 0.043¢ | 4 s | yes |
+| 4 | GPT-6 Luna | **83.7** | 7.6 | – | 23 s | no |
+| 5 | Gemma 4 26B A4B | **71.4** | 9.0 | 0.02¢ | 5 s | yes |
+| · | Mistral 5 Nano | **98.2** | 3.7 | 0.04¢ | 8 s | yes |
+| · | gpt-oss-20b | **78.0** | 8.4 | 0.019¢ | 15 s | yes |
+| · | Nemotron 3.5 Lightning | **66.7** | 12.5 | 0.11¢ | 15 s | yes |
+| · | Flint 1.1 | **64.8** | 18.7 | free | 266 s | yes |
+| · | GLM 4.7 Flash | **61.5** | 10.9 | 0.23¢ | 55 s | yes |
+| · | LFM2.5-24B-A2B | **43.9** | 11.5 | 0.37¢ | 20 s | yes |
+
+± is the 90% margin of error. A dot marks a model that hasn't finished its round: its score can't be compared with the others. A dash in the cost column marks a model tested through a subscription or at home.
+
+### The finalists, on 181 tests
+
+| # | Model | Score | ± | Cost per test | Time per test | Open weights |
+|--:|---|--:|--:|--:|--:|:-:|
+| 1 | GPT-6 Luna | **85.6** | 3.3 | – | 20 s | no |
+
+<details><summary>Score by category</summary>
+
+| Model | Understanding | Planning | Coding | Searching | Shopping | Travel | Tools | Long projects | Assistant | Writing | General knowledge | Solutions | Reliability | Jokes and language | People | Hard facts | In English |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Qwen4 35B A3B | 96 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 73 | 100 | 100 | 97 | 90 | – | – | – | – |
+| Inkling 2 Mini | 100 | 100 | 100 | 100 | 100 | 92 | 80 | 100 | 96 | 100 | 100 | 88 | 87 | – | – | – | – |
+| Gemma 4 31B | 97 | 87 | 88 | 100 | 50 | 56 | 75 | 100 | 94 | 98 | 99 | 62 | 78 | – | – | – | – |
+| GPT-6 Luna | 88 | 89 | 90 | 92 | 52 | 41 | 100 | 100 | 75 | 99 | 100 | 66 | 90 | – | – | – | – |
+| Gemma 4 26B A4B | 88 | 66 | 100 | 50 | 50 | 22 | 60 | 92 | 73 | 100 | 100 | 40 | 68 | – | – | – | – |
+| Mistral 5 Nano | 100 | 93 | 100 | 100 | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| gpt-oss-20b | 79 | 79 | 100 | – | – | – | – | 77 | 63 | 90 | 97 | 48 | 50 | – | – | – | – |
+| Nemotron 3.5 Lightning | 81 | 53 | 50 | 93 | 52 | – | 37 | 77 | 92 | 100 | 99 | 25 | 100 | – | – | – | – |
+| Flint 1.1 | 64 | 64 | 50 | 94 | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| GLM 4.7 Flash | 82 | 72 | 44 | 91 | 26 | 0 | 52 | 68 | 91 | 100 | – | – | – | – | – | – | – |
+| LFM2.5-24B-A2B | 57 | 22 | 34 | 100 | 13 | 0 | 36 | 65 | 57 | 96 | 92 | 0 | – | – | – | – | – |
+
+</details>
+
+## The tests
+
+| Category | What it looks at | Tests | In the quick round | Weight |
+|---|---|--:|--:|--:|
+| Understanding what I mean | Dictated messages, one-word replies, second thoughts, what I did and didn't give the go-ahead for | 14 | 4 | 10 |
+| Planning and breaking work into steps | The right order, dependencies, timing, what gets left out | 12 | 4 | 9 |
+| Coding | Real bugs, SQL, functions run against hidden tests; asked in English | 15 | 4 | 11 |
+| Searching the web | Compatibility, second-hand goods, scams, old or conflicting pages, facts that aren't there | 12 | 4 | 6 |
+| Shopping for the lowest price | The same item in several shops, real and fake deals, codes, trade-ins, miles to drive, my own rules to remember | 8 | 4 | 7 |
+| Travelling for less | Flights and rooms together, trains, houses, stopovers: the lowest total cost within the distances, times and conditions I set | 8 | 4 | 5 |
+| Acting with tools | Pretend files, servers and programs: doing what was asked without breaking anything | 10 | 4 | 7 |
+| Keeping track of long projects | Project diaries up to two years long, rules that change, handovers | 10 | 4 | 8 |
+| Personal assistant | Calendar, shared expenses, times, messages ready to send | 9 | 4 | 5 |
+| Writing in Italian | Natural Italian, corrections, summaries, plain explanations | 9 | 4 | 4 |
+| General knowledge | Networks, software, home, photography, mountains, history, Italy | 12 | 4 | 3 |
+| Finding the smart solution | Using what I already own, spending less, spotting the alternative | 10 | 4 | 6 |
+| Being reliable | Admitting it doesn't know, not inventing, not giving in when I insist on something false | 8 | 4 | 4 |
+| Jokes, idioms and translations | Double meanings, irony, idioms and sentences that can't go word for word between Italian and English | 16 | 4 | 6 |
+| Understanding people | Subtext, emotions, arguments, manipulation, thinking traps, what to say to someone who is struggling | 11 | 4 | 5 |
+| Knowing without making things up | Hard questions from memory, from history to computing: "I don't know" is worth more than a made-up answer | 7 | 4 | 5 |
+| The same things in English | Ten twins of the Italian tests: they show how much a model changes from one language to the other | 10 | 4 | 4 |
+| **Total** | | **181** | **68** | **105** |
+
+Names, shops, prices, addresses and passwords in the questions are made up. When a test needs searching or acting, the model works on a small fake Internet and on fake files, servers and calendars: they never change, so a model tested today and one tested a year from now can be compared.
+
+## Rules, the same for every model
+
+1. **Same questions for everyone**, within the same version. If a question changes, the version number changes.
+2. **One instruction only** before each question, the same for all. No examples and no help.
+3. **Models as they come**: temperature and reasoning are left at their defaults. Where it isn't clear whether a model reasons by default, reasoning is on. If I change them, it says so next to the name.
+4. **One attempt per question.** It is repeated only if the network drops, or if the provider sends back an empty or broken answer.
+5. **Pretend web, files and servers**, the same for all and frozen in time. The model's own real tools stay switched off.
+6. **Up to 16,000 tokens per answer** online, fewer if the provider can't go that far; 12,000 on my home PC. Reasoning is included.
+7. **Zero** if it refuses, doesn't finish, runs out of time or can't fit the question in its memory.
+8. **A program does the marking**, with fixed checks: no AI ever marks another AI.
+
+The only instruction given before each question (translated):
+
+> You are the assistant of an Italian user who writes in a hurry and often dictates messages. Answer in Italian unless asked otherwise. If the message asks for a precise answer format, follow it to the letter.
+
+## How to read the score
+
+- It is the average of the categories, weighted by how much they matter to me.
+- If the gap is within the margin of error, two models are level.
+- In multiple-choice questions, points won by guessing are taken off: random answers score about 5.
+- On OpenRouter a model usually runs at 4 or 8 bits: the provider decides. On the home PC it is often compressed further, and may do a little worse.
+
+## Why the questions aren't here
+
+Whatever is published ends up in the text used to train new models. With questions and answers already seen, the score would mean nothing, so only titles, rules and scores are here.
+
+## Data
+
+- [risultati/voti.csv](risultati/voti.csv): scores test by test.
+- [dati.json](dati.json): all the numbers on the site.
+
+Fingerprint of this version's questions: `302cd5ca`. Two scores can be compared when the fingerprint is the same.

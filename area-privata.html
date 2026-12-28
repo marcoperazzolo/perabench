@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-mDoaqqMibKyznkoeaIvLxqcbg/x2FyehgbMXqOA/k4U='; script-src 'sha256-KMcgkiHBnEDMRvGMPA4C7cnHU1fDQALpE6gkNB7J3JY='; connect-src https://api.github.com https://openrouter.ai; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>PeraBench, area privata</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f6f7f1; --foglio: #ffffff; --testo: #191919; --tenue: #5d6156; --linea: #e6e8df; --asse: #bfc3b5; --velo: #f0f2e8;
+  --pera: #a9c23f; --foglia: #54691a; --zona: rgba(169, 194, 63, .16);
+  --aperto: #257de0; --chiuso: #f47230; --giuste: #00b894; --nonso: #cfd2c6; --inventate: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --pagina: #0c0d0a; --foglio: #191919; --testo: #efefef; --tenue: #a3a69b; --linea: #2f312b; --asse: #4b4e45; --velo: #25271f;
+    --foglia: #bcd35a; --zona: rgba(169, 194, 63, .11);
+    --aperto: #338ced; --chiuso: #e76624; --giuste: #00a888; --nonso: #4b4e45; --inventate: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--pagina); color: var(--testo); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+p, h1, h2, h3 { margin: 0; }
+a { color: inherit; text-decoration-color: var(--asse); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
+.largo { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.tenue { color: var(--tenue); }
+.piccolo { font-size: 14px; }
+
+.barra { position: sticky; top: 0; z-index: 5; background: var(--pagina); border-bottom: 1px solid var(--linea); }
+.barra .largo { display: flex; align-items: center; gap: 24px; min-height: 58px; }
+.marchio { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; text-decoration: none; }
+.marchio svg { width: 26px; height: 26px; }
+.lingua { display: flex; border: 1px solid var(--asse); border-radius: 99px; overflow: hidden; flex: none; }
+.lingua button { border: 0; background: none; padding: 4px 11px; min-height: 32px; font-size: 14px; color: var(--tenue); }
+.lingua button[aria-pressed="true"] { background: var(--testo); color: var(--pagina); }
+
+h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+select { background: var(--foglio); border: 1px solid var(--asse); border-radius: 99px; padding: 7px 34px 7px 15px; min-height: 40px; max-width: 100%; font-size: 15px; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--tenue) 50%), linear-gradient(-45deg, transparent 50%, var(--tenue) 50%); background-size: 6px 6px; background-position: right 19px center, right 13px center; background-repeat: no-repeat; }
+.scelte { display: flex; border: 1px solid var(--asse); border-radius: 99px; overflow: hidden; background: var(--foglio); max-width: 100%; }
+.scelte button { border: 0; background: none; padding: 6px 14px; min-height: 38px; font-size: 15px; color: var(--tenue); white-space: nowrap; }
+.scelte button[aria-pressed="true"] { background: var(--testo); color: var(--foglio); }
+.scelte button:hover:not([aria-pressed="true"]) { background: var(--velo); color: var(--testo); }
+
+section { background: var(--foglio); border: 1px solid var(--linea); border-radius: 14px; padding: 24px; margin-bottom: 20px; scroll-margin-top: 74px; }
+h2 { font-size: 23px; letter-spacing: -.02em; line-height: 1.2; }
+h2 + p { color: var(--tenue); font-size: 15px; margin-top: 5px; max-width: 46em; text-wrap: pretty; }
+.tasto { background: transparent; border: 1px solid var(--asse); border-radius: 99px; padding: 5px 14px; min-height: 36px; font-size: 14px; white-space: nowrap; }
+.tasto:hover { background: var(--velo); }
+dialog { border: 1px solid var(--linea); border-radius: 16px; background: var(--foglio); color: var(--testo); padding: 24px; width: min(680px, calc(100vw - 24px)); max-height: calc(100vh - 40px); overflow: auto; }
+dialog::backdrop { background: rgba(0, 0, 0, .5); }
+details summary { cursor: pointer; font-weight: 500; }
+footer { padding: 12px 0 56px; color: var(--tenue); font-size: 14px; }
+.stretto { max-width: 720px; }
+.barra .marchio { flex: 1; }
+main.largo { padding-top: 34px; }
+h1 { font-size: clamp(30px, 5vw, 42px); }
+h1 + p { margin: 12px 0 24px; max-width: 34em; }
+section { scroll-margin-top: 74px; }
+form, .gruppo-campi { display: grid; gap: 14px; }
+label, .campo { display: grid; gap: 6px; font-weight: 500; font-size: 15px; }
+label small, .campo small { font-weight: 400; color: var(--tenue); font-size: 14px; }
+input { font: inherit; color: inherit; background: var(--foglio); border: 1px solid var(--asse); border-radius: 10px; padding: 10px 12px; min-height: 46px; width: 100%; }
+select { border-radius: 10px; min-height: 46px; width: 100%; font-size: 16px; }
+.dollari { display: flex; align-items: center; gap: 10px; }
+.dollari input { width: 7em; text-align: right; font-variant-numeric: tabular-nums; }
+.primo, .avviso { border: 0; border-radius: 99px; padding: 10px 22px; min-height: 46px; font-weight: 600; justify-self: start; }
+.primo { background: var(--testo); color: var(--foglio); }
+.avviso { background: #c93f40; color: #fff; }
+.primo:disabled { opacity: .45; cursor: default; }
+.file { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.esito { font-size: 15px; min-height: 1.5em; }
+.esito.male { color: var(--male); }
+.esito.bene { color: var(--foglia); }
+:root { --male: #b42f30; }
+@media (prefers-color-scheme: dark) { :root { --male: #f0898a; } }
+ol.passi { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.previsto { border-left: 3px solid var(--pera); padding: 2px 0 2px 14px; }
+.previsto b { font-size: 22px; letter-spacing: -.01em; }
+.scelte { justify-self: start; }
+.trovati { display: grid; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+.trovati button { display: flex; justify-content: space-between; gap: 12px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--linea); padding: 10px 12px; font-size: 15px; }
+.trovati button:last-child { border-bottom: 0; }
+.trovati button:hover { background: var(--velo); }
+.trovati span { color: var(--tenue); white-space: nowrap; }
+.scelti { display: flex; flex-wrap: wrap; gap: 6px; }
+.scelti button { background: var(--velo); border: 0; border-radius: 99px; padding: 6px 12px; min-height: 34px; font-size: 14px; }
+.giro { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 13px 0; border-top: 1px solid var(--linea); align-items: center; }
+.giro:first-child { border-top: 0; }
+.giro b { overflow-wrap: anywhere; }
+.giro .file { grid-column: 2; grid-row: 1 / 3; }
+.giro p { color: var(--tenue); font-size: 14px; }
+.vivo::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--pera); margin-right: 8px; animation: vivo 1.6s ease-in-out infinite; }
+@keyframes vivo { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .vivo::before { animation: none; } }
+@media (max-width: 760px) { .barra .largo { flex-wrap: nowrap; padding-bottom: 8px; } main.largo { padding-top: 26px; } section { padding: 18px 14px; border-radius: 12px; } .giro { grid-template-columns: 1fr; } .giro .file { grid-column: 1; grid-row: auto; margin-top: 6px; } }
+</style>
+</head>
+<body>
+<div class="barra"><div class="largo stretto">
+  <a class="marchio" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c3.1 0 4.7 2.2 5.3 4.9.6 2.6 3.7 3.9 3.7 7.9 0 4.6-3.9 7.7-9 7.7s-9-3.1-9-7.7c0-4 3.1-5.3 3.7-7.9C11.3 11.2 12.9 9 16 9z" fill="#a9c23f"/><path d="M16 10c-.2-2.6.2-4.7 1.4-6.6" fill="none" stroke="#6b4a2b" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6c1.2-2.9 4-4.1 7.3-3.6-.8 3.2-3.8 4.8-7.3 3.6z" fill="#4f8a3a"/></svg>PeraBench</a>
+  <button class="tasto" type="button" id="esci" hidden></button>
+  <div class="lingua" id="lingua" role="group" aria-label="Lingua, Language"></div>
+</div></div>
+<main class="largo stretto" id="pagina"></main>
+<footer class="largo stretto" id="fondo"></footer>
+<dialog id="conferma"></dialog>
+<script>
+"use strict";
+const D = {"repo":"marcoperazzolo/perabench-privato","casa":"https://github.com/marcoperazzolo/perabench-privato","lavoro":"prova-modelli.yml","segreto":"OPENROUTER_API_KEY","sito":"CHIAVE_SITO","api":"2026-03-10","tetto":4.0,"finalisti":4,"perche":{"Credito finito":"credito","Chiave rifiutata":"chiave","Spesa massima raggiunta":"tetto","Qualche modello non ha finito":"parziale"},"gruppi":{"p100":["qwen/qwen4-35b-a3b","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","google/gemma-4-26b-a4b-it","google/gemma-4-31b-it","openai/gpt-oss-20b","z-ai/glm-4.7-flash","liquid/lfm-2.5-24b-a2b","qwen/qwen3.8-27b","prism-ml/ternary-bonsai-2-27b","qwen/qwen3.6-35b-a3b","meta/muse-glimmer-1.5","mistralai/mistral-5-nano","recursive/flint-v1.1:free"],"nuovi":["mistralai/mistral-5-nano","meta/muse-glimmer-1.5","radixark/daisyrose-27b","recursive/flint-v1.1"],"aperti":["deepseek/deepseek-v4.1-flash-1214","moonshotai/kimi-k3.1-pro","z-ai/glm-5.4","mistralai/mistral-5-flash","mistralai/mistral-5-nano","tencent/hy4-flash","z-ai/glm-5.3-flash"],"economici":["qwen/qwen4-35b-a3b","deepseek/deepseek-v4.1-flash-1214","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","tencent/hy4-flash","mistralai/mistral-5-nano"],"gratis":["google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","nvidia/nemotron-3.5-lightning:free","recursive/flint-v1.1:free","z-ai/glm-5.3:free"],"frontiera":["anthropic/claude-opus-5.6","anthropic/claude-sonnet-5.6","openai/gpt-6.3-astra","openai/gpt-6.2-sol","google/gemini-4-neon","google/gemini-helium"]},"prove":[68,113],"token":[[519513,205600],[674153,337900]]};
+const GITHUB = "https://api.github.com", OPENROUTER = "https://openrouter.ai/api/v1";
+const $ = (s) => document.querySelector(s);
+
+/* I nomi dei modelli arrivano da Internet: si scrivono sempre come testo, mai come codice. */
+function crea(e, attr, figli) {
+  for (const [k, v] of Object.entries(attr || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style") for (const [p, x] of Object.entries(v)) e.style.setProperty(p, x);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const f of figli.flat(9)) if (f !== null && f !== undefined && f !== false) e.append(f);
+  return e;
+}
+const h = (tag, attr, ...figli) => crea(document.createElement(tag), attr, figli);
+
+/* ---------- testi ---------- */
+const TESTI = {
+  it: {
+    titolo: "Area privata", sotto: "Da qui lanci i giri di prova sui modelli. Serve il tuo codice di GitHub: senza, questa pagina non fa niente.",
+    codice: "Codice di GitHub", entra: "Entra", esci: "Esci", attendi: "Un attimo...",
+    prima: "È la prima volta? Come si crea il codice", passi: (l) => [["Apri ", l("questa pagina di GitHub"), ": è già compilata."], ["In «Repository access» scegli «Only select repositories», poi «" + D.repo.split("/")[1] + "»."],
+      ["In fondo premi «Generate token» e conferma."], ["Copia il codice, incollalo qui sopra e fai salvare la password al telefono: la prossima volta la mette lui."]],
+    limiti: "Il codice può solo lanciare i giri e cambiare la chiave di OpenRouter. Non legge né cambia altro, e dopo un anno scade.",
+    non_codice: "Non sembra un codice di GitHub: comincia con «github_pat_».", non_ancora: "Questa è la chiave di OpenRouter: si mette dopo. Qui serve il codice di GitHub.",
+    chiave: "Chiave di OpenRouter", salvata: (d) => "È salvata su GitHub, cifrata, dal " + d + ".", manca: "Non c'è ancora: incollala qui.", cambia: "Cambia o cancella", nuova: "Nuova chiave",
+    dove: (l) => ["Si crea su ", l("OpenRouter"), ": «Create key», e metti un limite di spesa."], salva: "Controlla e salva", cancella: "Cancella la chiave", cancella_si: "Cancellare la chiave salvata? I giri non partono più finché non ne metti un'altra.",
+    non_chiave: "Non sembra una chiave di OpenRouter: comincia con «sk-or-».", rifiutata: "OpenRouter non riconosce questa chiave.", tolta: "Cancellata.",
+    messa: (c) => "Funziona, ed è salvata." + (c === null ? " Non ha un limite di spesa: conviene metterlo su OpenRouter." : " Le restano " + c + "."),
+    giro: "Nuovo giro", quali: "Quali modelli", gruppi: { p100: "Per il PC di casa", nuovi: "Nuovi per il PC di casa", aperti: "Aperti, i più grandi", economici: "Economici", gratis: "Gratis", frontiera: "I più bravi in assoluto" }, io: "Li scelgo io",
+    cerca: "Cerca un modello", cerca_es: "per esempio qwen, gpt, gemma", prezzo: (a, b) => a + " / " + b + " $", prezzi: "Accanto c'è il prezzo di un milione di token: letti / scritti.", togli: "Togli", nessuno: "Nessun modello con questo nome.", vuoto: "Adesso non c'è nessun modello nuovo da provare.",
+    modo: "Quanto a fondo", modi: { automatico: "Automatico", veloce: "Veloce", completo: "Completo" },
+    spiega: { automatico: (v, a, f) => v + " prove a tutti, poi le altre " + a + " solo ai " + f + " migliori.", veloce: (v) => "Solo le " + v + " prove che distinguono meglio.", completo: (v, a) => "Tutte le " + (v + a) + " prove a ogni modello." },
+    tetto: "Spesa massima", tetto_nota: "Arrivato qui il giro si ferma da solo.", previsto: "Spesa prevista", massimo: (x) => "al massimo " + x, fatte: "Chi ha già fatto una prova non la rifà, quindi di solito costa meno.",
+    corto: "È più del tuo tetto: il giro si ferma prima della fine. Rilanciandolo riparte da lì.", spariti: (n) => "Su OpenRouter non ci sono più: " + n + ".", avvia: "Avvia il giro", conferma: (n, t) => (n === 1 ? "Parte adesso su 1 modello" : "Parte adesso su " + n + " modelli") + " e spende al massimo " + t + ". Lo avvio?",
+    si: "Avvia", no: "Annulla", partito: "Partito. Puoi chiudere la pagina: va avanti da solo.", serve: "Prima salva la chiave di OpenRouter.", scegli: "Scegli almeno un modello.", tetto_male: "Scrivi una spesa massima tra 0,10 e 100 dollari.",
+    giri: "I giri", nessun_giro: "Ancora nessun giro.", stati: { queued: "in coda", in_progress: "in corso", success: "finito", failure: "non riuscito", cancelled: "fermato", timed_out: "tempo scaduto" }, da: (m) => "da " + m, in: (m) => "in " + m, min: (m) => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + m % 60 + " min",
+    vedi: "Dettagli", ferma: "Ferma", ferma_si: "Fermare questo giro? Le prove già fatte restano salvate.", fermo: "Si sta fermando.", sito: "Quando un giro finisce, il sito si aggiorna da solo in pochi minuti.",
+    perche: { credito: ["credito finito", (l) => ["Ricarica su ", l("OpenRouter"), ", oppure alza il limite della chiave. Poi rilancia lo stesso giro: riparte da dove era arrivato."]], chiave: ["chiave rifiutata", () => ["OpenRouter non accetta la chiave: salvane una nuova qui sopra e rilancia."]],
+      tetto: ["spesa massima raggiunta", () => ["Rilancia lo stesso giro: riparte da dove era arrivato."]], parziale: ["finito in parte", () => ["Qualche modello non ha risposto a tutto. Rilancia lo stesso giro: fa solo quello che manca."]] },
+    rete: "Non riesco a collegarmi: controlla Internet e riprova.", errori: { 401: "GitHub non riconosce il codice: forse è scaduto. Creane uno nuovo.", 403: "Al codice manca un permesso: rifallo dal collegamento qui sotto, che li mette già giusti.", 404: "Il codice non vede la repo: quando lo crei, scegli «" + D.repo.split("/")[1] + "»." }, altro: (n, m) => "GitHub risponde con un errore (" + n + "): " + m,
+    fondo: "Codice e chiave restano solo nella memoria di questa pagina e vanno solo a GitHub e a OpenRouter. Quando la chiudi spariscono.", dollari: (x) => x + " $",
+  },
+  en: {
+    titolo: "Private area", sotto: "This is where test rounds are launched. It needs your GitHub token: without it, this page does nothing.",
+    codice: "GitHub token", entra: "Sign in", esci: "Sign out", attendi: "One moment...",
+    prima: "First time? How to create the token", passi: (l) => [["Open ", l("this GitHub page"), ": it is already filled in."], ["Under \"Repository access\" choose \"Only select repositories\", then \"" + D.repo.split("/")[1] + "\"."],
+      ["At the bottom press \"Generate token\" and confirm."], ["Copy the token, paste it above and let your phone save the password: next time it fills it in for you."]],
+    limiti: "The token can only launch rounds and change the OpenRouter key. It can't read or change anything else, and it expires after a year.",
+    non_codice: "This doesn't look like a GitHub token: it starts with \"github_pat_\".", non_ancora: "This is the OpenRouter key: it comes later. The GitHub token goes here.",
+    chiave: "OpenRouter key", salvata: (d) => "Saved on GitHub, encrypted, since " + d + ".", manca: "There isn't one yet: paste it here.", cambia: "Change or delete", nuova: "New key",
+    dove: (l) => ["Create it on ", l("OpenRouter"), ": \"Create key\", and set a spending limit."], salva: "Check and save", cancella: "Delete the key", cancella_si: "Delete the saved key? Rounds won't start until you add another one.",
+    non_chiave: "This doesn't look like an OpenRouter key: it starts with \"sk-or-\".", rifiutata: "OpenRouter doesn't recognise this key.", tolta: "Deleted.",
+    messa: (c) => "It works, and it is saved." + (c === null ? " It has no spending limit: better set one on OpenRouter." : " It has " + c + " left."),
+    giro: "New round", quali: "Which models", gruppi: { p100: "For the home PC", nuovi: "New ones for the home PC", aperti: "Open, the biggest", economici: "Cheap", gratis: "Free", frontiera: "The very best" }, io: "I'll choose them",
+    cerca: "Search for a model", cerca_es: "for example qwen, gpt, gemma", prezzo: (a, b) => "$" + a + " / " + b, prezzi: "Next to each name: the price of a million tokens, read / written.", togli: "Remove", nessuno: "No model with this name.", vuoto: "There is no new model to test right now.",
+    modo: "How thorough", modi: { automatico: "Automatic", veloce: "Quick", completo: "Full" },
+    spiega: { automatico: (v, a, f) => v + " tests for every model, then the other " + a + " only for the best " + f + ".", veloce: (v) => "Only the " + v + " tests that tell models apart best.", completo: (v, a) => "All " + (v + a) + " tests for every model." },
+    tetto: "Spending cap", tetto_nota: "The round stops by itself when it gets here.", previsto: "Expected cost", massimo: (x) => "at most " + x, fatte: "A test already taken isn't repeated, so it usually costs less.",
+    corto: "This is above your cap: the round will stop early. Launch it again and it picks up from there.", spariti: (n) => "No longer on OpenRouter: " + n + ".", avvia: "Start the round", conferma: (n, t) => "It starts now on " + n + (n === 1 ? " model" : " models") + " and spends at most " + t + ". Go ahead?",
+    si: "Start", no: "Cancel", partito: "Started. You can close the page: it carries on by itself.", serve: "Save the OpenRouter key first.", scegli: "Choose at least one model.", tetto_male: "Enter a spending cap between 0.10 and 100 dollars.",
+    giri: "Rounds", nessun_giro: "No rounds yet.", stati: { queued: "queued", in_progress: "running", success: "finished", failure: "failed", cancelled: "stopped", timed_out: "timed out" }, da: (m) => "for " + m, in: (m) => "in " + m, min: (m) => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + m % 60 + " min",
+    vedi: "Details", ferma: "Stop", ferma_si: "Stop this round? The tests already taken stay saved.", fermo: "Stopping.", sito: "When a round finishes, the site updates by itself within minutes.",
+    perche: { credito: ["out of credit", (l) => ["Top up on ", l("OpenRouter"), ", or raise the key's limit. Then start the same round again: it picks up where it stopped."]], chiave: ["key refused", () => ["OpenRouter doesn't accept the key: save a new one above and start again."]],
+      tetto: ["spending cap reached", () => ["Start the same round again: it picks up where it stopped."]], parziale: ["partly finished", () => ["Some model didn't answer everything. Start the same round again: it only does what's missing."]] },
+    rete: "I can't connect: check your Internet and try again.", errori: { 401: "GitHub doesn't recognise the token: it may have expired. Create a new one.", 403: "The token is missing a permission: create it again from the link below, which sets them correctly.", 404: "The token can't see the repository: when you create it, choose \"" + D.repo.split("/")[1] + "\"." }, altro: (n, m) => "GitHub answered with an error (" + n + "): " + m,
+    fondo: "Token and key stay only in this page's memory and go only to GitHub and OpenRouter. They are gone when you close it.", dollari: (x) => "$" + x,
+  },
+};
+const S = { lingua: "it", codice: "", segreti: {}, giri: [], perche: {}, elenco: null, gruppo: "p100", scelti: [], cerca: "", modo: "automatico", tetto: D ? D.tetto : 3, esiti: {}, aperta: false };
+const T = () => TESTI[S.lingua];
+const num = (x, c = 2) => x.toLocaleString(S.lingua, { minimumFractionDigits: c, maximumFractionDigits: c });
+const soldi = (x) => T().dollari(num(x));
+const giorno = (s) => new Date(s).toLocaleDateString(S.lingua === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "long", year: "numeric" });
+const quando = (s) => new Date(s).toLocaleString(S.lingua === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const fuori = (indirizzo) => (testo) => h("a", { href: indirizzo, target: "_blank", rel: "noopener noreferrer" }, testo);
+
+/* ---------- cifratura ---------- */
+/* La "scatola sigillata" di libsodium: così GitHub vuole i segreti. Si apre solo con la chiave privata che ha GitHub.
+   X25519 (RFC 7748), XSalsa20 e Poly1305 (NaCl), BLAKE2b (RFC 7693). */
+const P25519 = 2n ** 255n - 19n, U64 = 2n ** 64n - 1n;
+const numero = (byte) => byte.reduceRight((n, b) => n << 8n | BigInt(b), 0n);
+const byte = (n, quanti) => Uint8Array.from({ length: quanti }, (_, i) => Number(n >> BigInt(8 * i) & 255n));
+const unisci = (...pezzi) => { const r = new Uint8Array(pezzi.reduce((n, p) => n + p.length, 0)); let i = 0; for (const p of pezzi) { r.set(p, i); i += p.length; } return r; };
+const resto = (a, m) => { const r = a % m; return r < 0n ? r + m : r; };
+
+function x25519(segreta, punto) {
+  const s = Uint8Array.from(segreta), p = P25519, per = (a, b) => resto(a * b, p);
+  s[0] &= 248; s[31] = s[31] & 127 | 64;
+  const k = numero(s), x1 = numero(punto) & (1n << 255n) - 1n;
+  let a = 1n, b = 0n, c = x1, d = 1n, prima = 0n;
+  for (let i = 254n; i >= 0n; i--) {
+    const bit = k >> i & 1n;
+    if (bit !== prima) [a, b, c, d] = [c, d, a, b];
+    prima = bit;
+    const e = per(a + b, a + b), f = per(a - b, a - b), g = e - f, h = per(c - d, a + b), l = per(c + d, a - b);
+    [a, b, c, d] = [per(e, f), per(g, e + 121665n * g), per(h + l, h + l), per(x1, per(h - l, h - l))];
+  }
+  if (prima) [a, b] = [c, d];
+  let inverso = 1n, base = resto(b, p);
+  for (let e = p - 2n; e; e >>= 1n) { if (e & 1n) inverso = per(inverso, base); base = per(base, base); }
+  return byte(per(a, inverso), 32);
+}
+
+const parole = (b) => Array.from({ length: b.length / 4 }, (_, i) => (b[4 * i] | b[4 * i + 1] << 8 | b[4 * i + 2] << 16 | b[4 * i + 3] << 24) >>> 0);
+const daParole = (p) => Uint8Array.from(p.flatMap((x) => [x & 255, x >>> 8 & 255, x >>> 16 & 255, x >>> 24]));
+function salsa(chiave, ingresso, corta) {
+  const k = parole(chiave), n = parole(ingresso), c = [0x61707865, 0x3320646e, 0x79622d32, 0x6b206574];
+  const s = [c[0], k[0], k[1], k[2], k[3], c[1], n[0], n[1], n[2], n[3], c[2], k[4], k[5], k[6], k[7], c[3]], x = s.slice();
+  const gira = (a, b, d, q) => { const y = x[b] + x[d] | 0; x[a] ^= y << q | y >>> 32 - q; };
+  const quarto = (a, b, d, e) => { gira(b, a, e, 7); gira(d, b, a, 9); gira(e, d, b, 13); gira(a, e, d, 18); };
+  for (let i = 0; i < 10; i++) {
+    quarto(0, 4, 8, 12); quarto(5, 9, 13, 1); quarto(10, 14, 2, 6); quarto(15, 3, 7, 11);
+    quarto(0, 1, 2, 3); quarto(5, 6, 7, 4); quarto(10, 11, 8, 9); quarto(15, 12, 13, 14);
+  }
+  return daParole(corta ? [0, 5, 10, 15, 6, 7, 8, 9].map((i) => x[i]) : x.map((v, i) => v + s[i] | 0));
+}
+
+function chiudi(messaggio, nonce, chiave) {
+  const sotto = salsa(chiave, nonce.slice(0, 16), true), flusso = [];
+  for (let i = 0; i * 64 < messaggio.length + 32; i++) flusso.push(salsa(sotto, unisci(nonce.slice(16, 24), byte(BigInt(i), 8))));
+  const f = unisci(...flusso), testo = messaggio.map((b, i) => b ^ f[32 + i]), p = 2n ** 130n - 5n;
+  const r = numero(f.slice(0, 16)) & 0x0ffffffc0ffffffc0ffffffc0fffffffn;
+  let a = 0n;
+  for (let i = 0; i < testo.length; i += 16) { const pezzo = testo.slice(i, i + 16); a = (a + numero(pezzo) + (1n << BigInt(8 * pezzo.length))) * r % p; }
+  return unisci(byte(a + numero(f.slice(16, 32)) & 2n ** 128n - 1n, 16), testo);
+}
+
+const SIGMA = ["0123456789abcdef", "ea489fd61c02b753", "b8c052fdae367194", "7931dcbe265a40f8", "905724afe1bc683d", "2c6a0b834d75fe19", "c51fed4a0763928b", "db7ec13950f4862a", "6fe9b308c2d714a5", "a2847615fb9e3cd0"];
+const IV = [0x6a09e667f3bcc908n, 0xbb67ae8584caa73bn, 0x3c6ef372fe94f82bn, 0xa54ff53a5f1d36f1n, 0x510e527fade682d1n, 0x9b05688c2b3e6c1fn, 0x1f83d9abfb41bd6bn, 0x5be0cd19137e2179n];
+/* Solo per messaggi fino a 128 byte: qui ne servono 64. */
+function blake2b(messaggio, quanti) {
+  const m = unisci(messaggio, new Uint8Array(128 - messaggio.length)), w = Array.from({ length: 16 }, (_, i) => numero(m.slice(8 * i, 8 * i + 8)));
+  const h = IV.slice(); h[0] ^= 0x01010000n ^ BigInt(quanti);
+  const v = [...h, ...IV], ruota = (x, n) => (x >> n | x << 64n - n) & U64;
+  v[12] ^= BigInt(messaggio.length); v[14] ^= U64;
+  const mescola = (a, b, c, d, x, y) => {
+    v[a] = v[a] + v[b] + x & U64; v[d] = ruota(v[d] ^ v[a], 32n); v[c] = v[c] + v[d] & U64; v[b] = ruota(v[b] ^ v[c], 24n);
+    v[a] = v[a] + v[b] + y & U64; v[d] = ruota(v[d] ^ v[a], 16n); v[c] = v[c] + v[d] & U64; v[b] = ruota(v[b] ^ v[c], 63n);
+  };
+  for (let i = 0; i < 12; i++) {
+    const s = [...SIGMA[i % 10]].map((c) => w[parseInt(c, 16)]);
+    [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15], [0, 5, 10, 15], [1, 6, 11, 12], [2, 7, 8, 13], [3, 4, 9, 14]].forEach((q, j) => mescola(...q, s[2 * j], s[2 * j + 1]));
+  }
+  return unisci(...h.map((x, i) => byte(x ^ v[i] ^ v[i + 8], 8))).slice(0, quanti);
+}
+
+function sigilla(testo, pubblica, mia = crypto.getRandomValues(new Uint8Array(32))) {
+  const usaEGetta = x25519(mia, Uint8Array.of(9, ...new Uint8Array(31)));
+  const chiave = salsa(x25519(mia, pubblica), new Uint8Array(16), true);
+  return unisci(usaEGetta, chiudi(new TextEncoder().encode(testo), blake2b(unisci(usaEGetta, pubblica), 24), chiave));
+}
+
+/* ---------- GitHub e OpenRouter ---------- */
+async function chiama(indirizzo, opzioni) {
+  try { return await fetch(indirizzo, { cache: "no-store", ...opzioni }); } catch { throw new Error(T().rete); }
+}
+async function github(metodo, strada, corpo) {
+  const r = await chiama(GITHUB + "/repos/" + D.repo + "/actions/" + strada, { method: metodo, body: corpo && JSON.stringify(corpo),
+    headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + S.codice, "X-GitHub-Api-Version": D.api, ...(corpo && { "Content-Type": "application/json" }) } });
+  const testo = await r.text();
+  let dati = null;
+  try { dati = JSON.parse(testo); } catch {}
+  if (r.ok) return dati;
+  throw new Error(T().errori[r.status] || T().altro(r.status, dati && dati.message || ""));
+}
+async function leggiSegreti() {
+  const r = await github("GET", "secrets?per_page=100");
+  S.segreti = Object.fromEntries(r.secrets.map((s) => [s.name, s.updated_at]));
+}
+const leggiGiri = async () => { S.giri = (await github("GET", "workflows/" + D.lavoro + "/runs?per_page=8")).workflow_runs; };
+/* Se un giro è rimasto a metà, il perché sta nei nomi dei suoi passi. Si chiede una volta sola, e se non si riesce la lista resta com'è. */
+async function leggiPerche() {
+  const nuovi = S.giri.filter((g) => finito(g) && g.conclusion !== "cancelled" && !(g.id in S.perche));
+  await Promise.all(nuovi.map(async (g) => {
+    try {
+      const passi = (await github("GET", "runs/" + g.id + "/jobs?per_page=20")).jobs.flatMap((l) => l.steps || []), passo = passi.find((p) => p.name in D.perche && p.conclusion !== "skipped");
+      S.perche[g.id] = passo ? D.perche[passo.name] : "";
+    } catch {}
+  }));
+  if (nuovi.length && $("#lista")) $("#lista").replaceChildren(...listaGiri());
+}
+async function leggiElenco() {
+  const r = await chiama(OPENROUTER + "/models");
+  if (!r.ok) throw new Error(T().rete);
+  /* Solo modelli veri che rispondono a parole: niente immagini, niente "batch", niente scelte automatiche (hanno un prezzo negativo). */
+  const buoni = (await r.json()).data.filter((m) => !/^~|:batch$/.test(m.id) && Number(m.pricing.prompt) >= 0 && (m.architecture?.output_modalities || ["text"]).join() === "text");
+  S.elenco = new Map(buoni.map((m) => [m.id, { nome: m.name.replace(/^[^:]{2,30}:\s*/, "").trim(), prezzi: [Number(m.pricing.prompt), Number(m.pricing.completion)] }]));
+}
+
+/* ---------- pezzi ---------- */
+/* Ogni riquadro ha una riga per dire com'è andata. */
+const esito = (dove) => h("p", { class: "esito " + (S.esiti[dove] ? S.esiti[dove][1] : ""), role: "status", id: "esito-" + dove }, S.esiti[dove] ? S.esiti[dove][0] : "");
+function di(dove, testo, come = "") { S.esiti[dove] = [testo, come]; const e = $("#esito-" + dove); if (e) { e.textContent = testo; e.className = "esito " + come; } }
+async function fai(dove, tasto, azione) {
+  if (tasto) tasto.disabled = true;
+  di(dove, T().attendi);
+  try { await azione(); } catch (e) { di(dove, e.message, "male"); }
+  if (tasto) tasto.disabled = false;
+}
+function chiedi(testo, si, pericolo) {
+  const d = $("#conferma");
+  return new Promise((risposta) => {
+    d.replaceChildren(h("p", { style: { "margin-bottom": "18px" } }, testo), h("div", { class: "file" }, h("button", { class: pericolo ? "avviso" : "primo", type: "button", onclick: () => d.close("si") }, si), h("button", { class: "tasto", type: "button", onclick: () => d.close("no") }, T().no)));
+    d.returnValue = ""; d.onclose = () => risposta(d.returnValue === "si"); d.showModal();
+  });
+}
+
+/* ---------- entrare ---------- */
+async function entra(codice) {
+  if (/^sk-or-/.test(codice)) throw new Error(T().non_ancora);
+  if (!/^(github_pat_|gh[a-z]_)\w+$/.test(codice)) throw new Error(T().non_codice);
+  S.codice = codice;
+  try { await Promise.all([leggiSegreti(), leggiGiri()]); } catch (e) { S.codice = ""; throw e; }
+  S.esiti = {};
+  S.aperta = !S.segreti[D.segreto];
+  disegna();
+  scrollTo({ top: 0, behavior: "instant" });
+  leggiElenco().then(disegnaStima, (e) => di("giro", e.message, "male"));
+  leggiPerche();
+}
+function porta() {
+  const campo = h("input", { type: "password", name: "password", id: "codice", autocomplete: "current-password", autocapitalize: "off", autocorrect: "off", spellcheck: "false", required: true });
+  const tasto = h("button", { class: "primo", type: "submit" }, T().entra);
+  const collegamento = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({ name: "PeraBench", description: T().titolo, target_name: D.repo.split("/")[0], expires_in: "366", actions: "write", secrets: "write" });
+  return [h("section", {}, h("form", { onsubmit: (e) => { e.preventDefault(); fai("porta", tasto, () => entra(campo.value.trim())); } },
+      h("input", { class: "nascosto", type: "text", name: "username", autocomplete: "username", value: "perabench", readonly: true, tabindex: -1, "aria-hidden": "true" }), h("label", {}, T().codice, campo), tasto, esito("porta"))),
+    h("section", {}, h("details", { open: true }, h("summary", {}, T().prima), h("ol", { class: "passi" }, T().passi(fuori(collegamento)).map((p) => h("li", {}, p))), h("p", { class: "tenue piccolo", style: { "margin-top": "12px" } }, T().limiti)))];
+}
+
+/* ---------- la chiave di OpenRouter ---------- */
+async function salvaChiave(campo) {
+  const chiave = campo.value.trim();
+  if (!/^sk-or-[\w-]{20,}$/.test(chiave)) throw new Error(T().non_chiave);
+  const r = await chiama(OPENROUTER + "/key", { headers: { Authorization: "Bearer " + chiave } });
+  if (!r.ok) throw new Error(T().rifiutata);
+  const resta = (await r.json()).data.limit_remaining, pubblica = await github("GET", "secrets/public-key");
+  const scatola = sigilla(chiave, Uint8Array.from(atob(pubblica.key), (c) => c.charCodeAt(0)));
+  await github("PUT", "secrets/" + D.segreto, { encrypted_value: btoa(String.fromCharCode(...scatola)), key_id: pubblica.key_id });
+  await leggiSegreti();
+  S.aperta = false;
+  S.esiti.chiave = [T().messa(resta === null || resta === undefined ? null : soldi(resta)), "bene"];
+  disegna();
+}
+async function cancellaChiave() {
+  if (!await chiedi(T().cancella_si, T().cancella, true)) return di("chiave", "");
+  await github("DELETE", "secrets/" + D.segreto);
+  await leggiSegreti();
+  S.aperta = true;
+  S.esiti.chiave = [T().tolta, "bene"];
+  disegna();
+}
+function riquadroChiave() {
+  const salvata = S.segreti[D.segreto], campo = h("input", { type: "password", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false", required: true }), tasto = h("button", { class: "primo", type: "submit" }, T().salva);
+  const modulo = h("form", { style: { "margin-top": "14px" }, onsubmit: (e) => { e.preventDefault(); fai("chiave", tasto, () => salvaChiave(campo)); } }, h("label", {}, T().nuova, campo, h("small", {}, T().dove(fuori("https://openrouter.ai/settings/keys")))),
+    h("div", { class: "file" }, tasto, salvata ? h("button", { class: "tasto", type: "button", onclick: (e) => fai("chiave", e.currentTarget, cancellaChiave) }, T().cancella) : null));
+  return h("section", { id: "chiave" }, h("h2", {}, T().chiave), h("p", {}, salvata ? T().salvata(giorno(salvata)) : T().manca),
+    salvata ? h("details", { open: S.aperta, ontoggle: (e) => { S.aperta = e.target.open; }, style: { "margin-top": "10px" } }, h("summary", {}, T().cambia), modulo) : modulo, esito("chiave"));
+}
+
+/* ---------- un giro nuovo ---------- */
+/* Certi modelli su OpenRouter ci sono solo in versione gratuita, con ":free" in fondo: il motore li trova da solo. */
+const vero = (id) => S.elenco && !S.elenco.has(id) && S.elenco.has(id + ":free") ? id + ":free" : id;
+const modelli = () => (S.gruppo ? D.gruppi[S.gruppo] : S.scelti).map(vero);
+const nomeDi = (id) => S.elenco && S.elenco.has(id) ? S.elenco.get(id).nome : id.split("/").pop();
+/* La stessa stima di motore/giro.py: token previsti per i prezzi di oggi. Nel modo automatico i finalisti non si sanno ancora, quindi conta i più cari. */
+function stima() {
+  const spese = modelli().filter((id) => S.elenco.has(id)).map((id) => D.token.map(([letti, scritti]) => { const [a, b] = S.elenco.get(id).prezzi; return letti * a + scritti * b; }));
+  const altre = spese.map((x) => x[1]).sort((a, b) => b - a).slice(0, S.modo === "automatico" ? D.finalisti : undefined), somma = (v) => v.reduce((s, x) => s + x, 0);
+  return somma(spese.map((x) => x[0])) + (S.modo === "veloce" ? 0 : somma(altre));
+}
+function disegnaStima() {
+  const posto = $("#stima");
+  if (!posto) return;
+  const quali = modelli(), [v, a] = D.prove;
+  if (!S.elenco || !quali.length) return posto.replaceChildren(h("span", { class: "tenue" }, S.elenco ? S.gruppo ? T().vuoto : T().scegli : T().attendi));
+  const spesa = stima(), spariti = quali.filter((id) => !S.elenco.has(id));
+  posto.replaceChildren(h("div", { class: "tenue piccolo" }, T().previsto), h("b", {}, T().massimo(soldi(spesa))), h("p", { class: "tenue piccolo" }, spesa > S.tetto ? T().corto : T().fatte),
+    ...(spariti.length ? [h("p", { class: "tenue piccolo" }, T().spariti(spariti.map(nomeDi).join(", ")))] : []));
+  $("#nomi").textContent = S.gruppo ? quali.map(nomeDi).join(", ") : "";
+  $("#spiega").textContent = T().spiega[S.modo](v, a, D.finalisti);
+}
+function cercatore() {
+  const posto = h("div", { class: "gruppo-campi" }), campo = h("input", { type: "search", value: S.cerca, placeholder: T().cerca_es, autocapitalize: "off", autocorrect: "off", spellcheck: "false" }), lista = h("div"), scelti = h("div", { class: "scelti" });
+  const mostra = () => {
+    const parole = S.cerca.toLowerCase().split(/\s+/).filter(Boolean);
+    const trovati = parole.length && S.elenco ? [...S.elenco].filter(([id, m]) => !S.scelti.includes(id) && parole.every((p) => (id + " " + m.nome).toLowerCase().includes(p))).slice(0, 8) : [];
+    lista.replaceChildren(...(trovati.length ? [h("div", { class: "trovati" }, trovati.map(([id, m]) => h("button", { type: "button", onclick: () => { S.scelti.push(id); S.cerca = campo.value = ""; mostra(); disegnaStima(); } }, m.nome, h("span", {}, m.prezzi[1] ? T().prezzo(...m.prezzi.map((x) => num(1e6 * x))) : T().gruppi.gratis)))),
+      h("p", { class: "tenue piccolo", style: { "margin-top": "6px" } }, T().prezzi)] : parole.length && S.elenco ? [h("p", { class: "tenue piccolo" }, T().nessuno)] : []));
+    scelti.replaceChildren(...S.scelti.map((id) => h("button", { type: "button", "aria-label": T().togli + " " + nomeDi(id), onclick: () => { S.scelti = S.scelti.filter((x) => x !== id); mostra(); disegnaStima(); } }, nomeDi(id) + "  ×")));
+  };
+  campo.addEventListener("input", () => { S.cerca = campo.value; mostra(); });
+  posto.append(h("label", {}, T().cerca, campo), lista, scelti);
+  mostra();
+  return posto;
+}
+async function avvia() {
+  const quali = modelli();
+  if (!S.segreti[D.segreto]) throw new Error(T().serve);
+  if (!quali.length) throw new Error(S.gruppo ? T().vuoto : T().scegli);
+  if (!(S.tetto >= 0.1 && S.tetto <= 100)) throw new Error(T().tetto_male);
+  if (!await chiedi(T().conferma(quali.length, soldi(S.tetto)), T().si)) return di("giro", "");
+  await github("POST", "workflows/" + D.lavoro + "/dispatches", { ref: "main", inputs: { gruppo: S.gruppo || "p100", modelli: S.gruppo ? "" : quali.join(","), modo: S.modo, spesa_massima: String(S.tetto) } });
+  di("giro", T().partito, "bene");
+  setTimeout(aggiorna, 2500);
+}
+function riquadroGiro() {
+  const tasto = h("button", { class: "primo", type: "button", onclick: () => fai("giro", tasto, avvia) }, T().avvia);
+  return h("section", { id: "giro" }, h("h2", {}, T().giro), h("div", { class: "gruppo-campi", style: { "margin-top": "14px" } },
+    h("label", {}, T().quali, h("select", { onchange: (e) => { S.gruppo = e.target.value; disegna(); } }, Object.entries(D.gruppi).map(([g, m]) => h("option", { value: g, selected: g === S.gruppo }, (T().gruppi[g] || g) + " (" + m.length + ")")), h("option", { value: "", selected: !S.gruppo }, T().io)), h("small", { id: "nomi" })),
+    S.gruppo ? null : cercatore(),
+    h("div", { class: "campo" }, T().modo, h("div", { class: "scelte", role: "group", "aria-label": T().modo }, Object.entries(T().modi).map(([m, t]) => h("button", { type: "button", "aria-pressed": String(m === S.modo), onclick: () => { S.modo = m; disegna(); } }, t))), h("small", { id: "spiega" })),
+    h("label", {}, T().tetto, h("span", { class: "dollari" }, h("input", { type: "number", inputmode: "decimal", min: "0.1", max: "100", step: "0.1", value: S.tetto, oninput: (e) => { S.tetto = Number(e.target.value); disegnaStima(); } }), "$"), h("small", {}, T().tetto_nota)),
+    h("div", { class: "previsto", id: "stima" }), tasto, esito("giro")));
+}
+
+/* ---------- i giri fatti e in corso ---------- */
+const finito = (g) => g.status === "completed";
+function titolo(g) {
+  const m = /^Prova: (.*), (\w+)$/.exec(g.display_title || "");
+  return m ? (T().gruppi[m[1]] || m[1].split(",").map((x) => x.trim().split("/").pop()).join(", ")) + " · " + (T().modi[m[2]] || m[2]) : g.display_title;
+}
+function rigaGiro(g) {
+  const stato = finito(g) ? g.conclusion : g.status === "in_progress" ? "in_progress" : "queued", minuti = Math.max(0, Math.round((new Date(finito(g) ? g.updated_at : Date.now()) - new Date(g.run_started_at || g.created_at)) / 60000));
+  const perche = T().perche[S.perche[g.id]];
+  return h("div", { class: "giro" }, h("b", { class: finito(g) ? "" : "vivo" }, titolo(g)),
+    h("p", {}, [perche ? perche[0] : T().stati[stato] || stato, stato === "queued" ? null : (finito(g) ? T().in : T().da)(T().min(minuti)), quando(g.created_at)].filter(Boolean).join(" · ")),
+    perche ? h("p", {}, perche[1](fuori("https://openrouter.ai/settings/credits"))) : null,
+    h("div", { class: "file" }, finito(g) ? null : h("button", { class: "tasto", type: "button", onclick: (e) => fai("giri", e.currentTarget, async () => { if (!await chiedi(T().ferma_si, T().ferma, true)) return di("giri", ""); await github("POST", "runs/" + g.id + "/cancel"); di("giri", T().fermo); setTimeout(aggiorna, 4000); }) }, T().ferma),
+      h("a", { class: "piccolo", href: D.casa + "/actions/runs/" + g.id, target: "_blank", rel: "noopener noreferrer" }, T().vedi)));
+}
+const listaGiri = () => S.giri.length ? S.giri.map(rigaGiro) : [h("p", {}, T().nessun_giro)];
+const riquadroGiri = () => h("section", { id: "giri" }, h("h2", {}, T().giri), S.segreti[D.sito] ? h("p", {}, T().sito) : null, h("div", { id: "lista", style: { "margin-top": "8px" } }, listaGiri()), esito("giri"));
+let sveglia = 0;
+async function aggiorna() {
+  clearTimeout(sveglia);
+  if (!S.codice) return;
+  if (!document.hidden) {
+    try { await leggiGiri(); $("#lista").replaceChildren(...listaGiri()); leggiPerche(); if ([T().rete, S.giri.every(finito) && T().fermo].includes((S.esiti.giri || [])[0])) di("giri", ""); } catch (e) { di("giri", e.message, "male"); }
+  }
+  sveglia = setTimeout(aggiorna, S.giri.some((g) => !finito(g)) ? 20000 : 90000);
+}
+
+/* ---------- la pagina ---------- */
+function disegna() {
+  const alto = scrollY;
+  document.documentElement.lang = S.lingua;
+  document.title = "PeraBench, " + T().titolo.toLowerCase();
+  $("#lingua").replaceChildren(...["it", "en"].map((l) => h("button", { type: "button", lang: l, "aria-pressed": String(l === S.lingua), "aria-label": l === "it" ? "Italiano" : "English", onclick: () => { S.lingua = l; S.esiti = {}; try { localStorage.setItem("perabench-lingua", l); } catch {} disegna(); } }, l.toUpperCase())));
+  $("#esci").hidden = !S.codice;
+  $("#esci").textContent = T().esci;
+  $("#pagina").replaceChildren(h("h1", {}, T().titolo), ...(S.codice ? [h("p"), riquadroChiave(), riquadroGiro(), riquadroGiri()] : [h("p", {}, T().sotto), ...porta()]));
+  $("#fondo").textContent = T().fondo;
+  if (S.codice) { disegnaStima(); clearTimeout(sveglia); sveglia = setTimeout(aggiorna, 20000); }
+  scrollTo({ top: alto, behavior: "instant" });
+}
+/* Chi mette questa pagina dentro la propria non vede niente. */
+if (D && top === self) {
+  const chiesta = new URLSearchParams(location.search).get("lang");
+  let salvata = null;
+  try { salvata = localStorage.getItem("perabench-lingua"); } catch {}
+  S.lingua = [chiesta, salvata, (navigator.language || "it").slice(0, 2) === "it" ? "it" : "en"].find((l) => l === "it" || l === "en");
+  $("#esci").addEventListener("click", () => location.reload());
+  addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });      // tornando indietro non deve ricomparire aperta
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) aggiorna(); });
+  disegna();
+}
+</script>
+</body>
+</html>
