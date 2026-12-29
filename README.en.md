@@ -12,8 +12,6 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 <a href="https://marcoperazzolo.github.io/perabench/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-en-scuro.svg"><img alt="Quality and cost of each model, with the Pareto line" src="grafici/costo-en-chiaro.svg" width="860"></picture></a>
 
-<a href="https://marcoperazzolo.github.io/perabench/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/classifica-en-scuro.svg"><img alt="Model ranking with the margin of error" src="grafici/classifica-en-chiaro.svg" width="860"></picture></a>
-
 | # | Model | Score | ± | Cost per test | Time per test | Open weights |
 |--:|---|--:|--:|--:|--:|:-:|
 | 1 | Muse Glimmer 1.5 | **96.9** | 1.8 | 0.3¢ | 8 s | yes |
@@ -33,12 +31,6 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 | · | Flint 1.1 | **75.6** | 8.9 | free | 296 s | yes |
 
 ± is the 90% margin of error. A dot marks a model that hasn't finished its round: its score can't be compared with the others. A dash in the cost column marks a model tested through a subscription. At home the cost is electricity.
-
-### The finalists, on 181 tests
-
-| # | Model | Score | ± | Cost per test | Time per test | Open weights |
-|--:|---|--:|--:|--:|--:|:-:|
-| 1 | GPT-6 Luna | **85.6** | 3.3 | – | 20 s | no |
 
 <details><summary>Score by category</summary>
 
@@ -84,9 +76,9 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 </details>
 
-## Hard jobs
+## PeraBench Hard
 
-17 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 2.0. A separate ranking: these scores can't be compared with the ones above. The jobs are few, so only big gaps count.
+17 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 2.0. The jobs are few, so only big gaps count.
 
 | # | Model | Agent | Score | ± | Code | Projects | Server | Reasoning | At the limit | Cost per job | Minutes per job |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -96,7 +88,7 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 | · | Inkling 2 Mini | none | **43.7** | 26.1 | 50 | 25 | 61 | – | – | 1.9¢ | 4.0 |
 | · | gpt-oss-20b | none | **4.7** | 10.1 | 12 | 0 | 0 | – | – | 0.55¢ | 4.5 |
 
-## On a Tesla P100
+<details><summary><b>On a Tesla P100</b></summary>
 
 The score that matters to me is the one at home: my benchmark on my card, with the compressed file that fits. The online one is the same benchmark, but the model ran on OpenRouter's servers, less compressed.
 
@@ -140,7 +132,9 @@ Only one is installed so far: these are all estimates.
 
 **My setup.** One 16 GB Tesla P100, two later on, an Intel i5 and 16 GB of DDR4 RAM. The card is nearly all that matters: the whole model runs on it.
 
-## Performance log
+</details>
+
+<details><summary><b>Performance log</b></summary>
 
 Whenever I change watts, driver or engine I run the same measurement again. The fastest configuration of each model is in bold. In brackets, how many tokens it read.
 
@@ -162,9 +156,11 @@ Whenever I change watts, driver or engine I run the same measurement again. The 
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Official build, card at 1012 MHz | 115 (512) | **10.1** | – | 77 | ~1.91 |
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Built for the P100, card at 1012 MHz | 125 (512) | 10.0 | – | 72 | ~1.93 |
 
-## The famous benchmarks
+</details>
 
-Numbers measured by others, read on 29 December 2026: I tested nothing here. Average of DeepSWE and Terminal-Bench 2.1 with the Pi agent, on the files that fit one P100. The rest, classics included, is on the [site](https://marcoperazzolo.github.io/perabench/?lang=en#famosi).
+<details><summary><b>DeepSWE + Terminal-Bench 2.1</b></summary>
+
+Numbers measured by others, read on 29 December 2026: I tested nothing here. Average of DeepSWE and Terminal-Bench 2.1 with the Pi agent, on the files that fit one P100. The rest, classics included, is on the [site](https://marcoperazzolo.github.io/perabench/?lang=en).
 
 | # | Model | File | GB on the card | Score | 95% interval |
 |--:|---|---|--:|--:|--:|
@@ -183,7 +179,9 @@ Numbers measured by others, read on 29 December 2026: I tested nothing here. Ave
 
 Source: [OpenEvals Local LLM Leaderboard](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard), 29 December 2026.
 
-## Which agent
+</details>
+
+<details><summary><b>Which agent</b></summary>
 
 Qwen4 35B A3B with different agents, according to [Harness Leaderboard, Joel Niklaus](https://huggingface.co/spaces/harness-hub/harness-leaderboard), 29 December 2026: the top ten. If the intervals overlap, the gap can be down to chance.
 
@@ -200,7 +198,9 @@ Qwen4 35B A3B with different agents, according to [Harness Leaderboard, Joel Nik
 | 9 | fx | **59.1** | 52–66 | 3.4 | 7.7M |
 | 10 | FreeHand 0.1.3 | **58.8** | 52–66 | 1.7 | 3.6M |
 
-## The tests
+</details>
+
+<details><summary><b>The tests</b></summary>
 
 | Category | What it looks at | Tests | In the quick round | Weight |
 |---|---|--:|--:|--:|
@@ -225,7 +225,9 @@ Qwen4 35B A3B with different agents, according to [Harness Leaderboard, Joel Nik
 
 Names, shops, prices, addresses and passwords in the questions are made up. When a test needs searching or acting, the model works on a small fake Internet and on fake files, servers and calendars: they never change, so a model tested today and one tested a year from now can be compared.
 
-## Rules, the same for every model
+</details>
+
+<details><summary><b>Rules, the same for every model</b></summary>
 
 1. **Same questions for everyone**, within the same version. If a question changes, the version number changes.
 2. **One instruction only** before each question, the same for all. No examples and no help.
@@ -240,22 +242,30 @@ The only instruction given before each question (translated):
 
 > You are the assistant of an Italian user who writes in a hurry and often dictates messages. Answer in Italian unless asked otherwise. If the message asks for a precise answer format, follow it to the letter.
 
-## How to read the score
+</details>
+
+<details><summary><b>How to read the score</b></summary>
 
 - It is the average of the categories, weighted by how much they matter to me.
 - If the gap is within the margin of error, two models are level.
 - In multiple-choice questions, points won by guessing are taken off: random answers score about 5.
 - On OpenRouter a model usually runs at 4 or 8 bits: the provider decides. On the home PC it is often compressed further, and may do a little worse.
 
-## Why the questions aren't here
+</details>
+
+<details><summary><b>Why the questions aren't here</b></summary>
 
 Whatever is published ends up in the text used to train new models. With questions and answers already seen, the score would mean nothing, so only titles, rules and scores are here.
 
-## Data
+</details>
+
+<details><summary><b>Data</b></summary>
 
 - [risultati/voti.csv](risultati/voti.csv): scores test by test.
-- [risultati/difficili.csv](risultati/difficili.csv): hard jobs.
+- [risultati/difficili.csv](risultati/difficili.csv): PeraBench Hard.
 - [risultati/prestazioni.csv](risultati/prestazioni.csv): performance log.
 - [dati.json](dati.json): all the numbers on the site.
 
 Fingerprint of this version's questions: `302cd5ca`. Two scores can be compared when the fingerprint is the same.
+
+</details>

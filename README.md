@@ -12,8 +12,6 @@ Quale modello di AI conviene a chi scrive in italiano, online e in casa su una T
 
 <a href="https://marcoperazzolo.github.io/perabench/"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-it-scuro.svg"><img alt="Qualità e costo di ogni modello, con la linea di Pareto" src="grafici/costo-it-chiaro.svg" width="860"></picture></a>
 
-<a href="https://marcoperazzolo.github.io/perabench/"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/classifica-it-scuro.svg"><img alt="Classifica dei modelli col margine d'errore" src="grafici/classifica-it-chiaro.svg" width="860"></picture></a>
-
 | # | Modello | Voto | ± | Costo a prova | Tempo a prova | Pesi aperti |
 |--:|---|--:|--:|--:|--:|:-:|
 | 1 | Muse Glimmer 1.5 | **96,9** | 1,8 | 0,3 cent | 8 s | sì |
@@ -33,12 +31,6 @@ Quale modello di AI conviene a chi scrive in italiano, online e in casa su una T
 | · | Flint 1.1 | **75,6** | 8,9 | gratis | 296 s | sì |
 
 Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro: il suo voto non si confronta con gli altri. Il trattino nel costo segna chi è stato provato con un abbonamento. In casa il costo è la corrente.
-
-### I finalisti, su 181 prove
-
-| # | Modello | Voto | ± | Costo a prova | Tempo a prova | Pesi aperti |
-|--:|---|--:|--:|--:|--:|:-:|
-| 1 | GPT-6 Luna | **85,6** | 3,3 | – | 20 s | no |
 
 <details><summary>Voto per categoria</summary>
 
@@ -84,9 +76,9 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 </details>
 
-## Lavori difficili
+## PeraBench Hard
 
-17 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 2.0. Classifica a parte: questi voti non si confrontano con quelli qui sopra. I lavori sono pochi, quindi contano solo le differenze grandi.
+17 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 2.0. I lavori sono pochi: contano solo le differenze grandi.
 
 | # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Ragionare | Al limite | Costo a lavoro | Minuti a lavoro |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -96,7 +88,7 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 | · | Inkling 2 Mini | nessuno | **43,7** | 26,1 | 50 | 25 | 61 | – | – | 1,9 cent | 4,0 |
 | · | gpt-oss-20b | nessuno | **4,7** | 10,1 | 12 | 0 | 0 | – | – | 0,55 cent | 4,5 |
 
-## Su una Tesla P100
+<details><summary><b>Su una Tesla P100</b></summary>
 
 Il voto che conta per me è quello in casa: il mio benchmark sulla mia scheda, col file compresso che ci sta. Quello online è lo stesso benchmark, ma il modello girava sui server di OpenRouter, meno compresso.
 
@@ -140,7 +132,9 @@ Per ora ne ho montata una sola: queste sono tutte stime.
 
 **Il mio setup.** Una Tesla P100 da 16 GB, più avanti due, un Intel i5 e 16 GB di RAM DDR4. Conta quasi solo la scheda: il modello gira tutto lì.
 
-## Registro delle prestazioni
+</details>
+
+<details><summary><b>Registro delle prestazioni</b></summary>
 
 Ogni volta che cambio watt, driver o motore rifaccio la stessa misura. In grassetto la configurazione più veloce di ogni modello. Tra parentesi quanti token ha letto.
 
@@ -162,9 +156,11 @@ Ogni volta che cambio watt, driver o motore rifaccio la stessa misura. In grasse
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Testo grezzo, senza ragionamento, MTP spento, KV q8\_0, flash attention<br>Versione ufficiale, scheda a 1012 MHz | 115 (512) | **10,1** | – | 77 | ~1,91 |
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Testo grezzo, senza ragionamento, MTP spento, KV q8\_0, flash attention<br>Compilato per la P100, scheda a 1012 MHz | 125 (512) | 10,0 | – | 72 | ~1,93 |
 
-## I benchmark famosi
+</details>
 
-Numeri misurati da altri, letti il 29 dicembre 2026: qui non ho provato niente io. Media di DeepSWE e Terminal-Bench 2.1 con l'agente Pi, sui file che stanno in una P100. Tutto il resto, compresi i classici, è sul [sito](https://marcoperazzolo.github.io/perabench/#famosi).
+<details><summary><b>DeepSWE + Terminal-Bench 2.1</b></summary>
+
+Numeri misurati da altri, letti il 29 dicembre 2026: qui non ho provato niente io. Media di DeepSWE e Terminal-Bench 2.1 con l'agente Pi, sui file che stanno in una P100. Tutto il resto, compresi i classici, è sul [sito](https://marcoperazzolo.github.io/perabench/).
 
 | # | Modello | File | GB sulla scheda | Voto | Intervallo al 95% |
 |--:|---|---|--:|--:|--:|
@@ -183,7 +179,9 @@ Numeri misurati da altri, letti il 29 dicembre 2026: qui non ho provato niente i
 
 Fonte: [OpenEvals Local LLM Leaderboard](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard), 29 dicembre 2026.
 
-## Quale agente
+</details>
+
+<details><summary><b>Quale agente</b></summary>
 
 Qwen4 35B A3B con agenti diversi, secondo [Harness Leaderboard, Joel Niklaus](https://huggingface.co/spaces/harness-hub/harness-leaderboard), 29 dicembre 2026: i primi dieci. Se gli intervalli si toccano, la differenza può essere un caso.
 
@@ -200,7 +198,9 @@ Qwen4 35B A3B con agenti diversi, secondo [Harness Leaderboard, Joel Niklaus](ht
 | 9 | fx | **59,1** | 52–66 | 3,4 | 7,7M |
 | 10 | FreeHand 0.1.3 | **58,8** | 52–66 | 1,7 | 3,6M |
 
-## Le prove
+</details>
+
+<details><summary><b>Le prove</b></summary>
 
 | Categoria | Cosa guarda | Prove | Nel giro veloce | Peso sul voto |
 |---|---|--:|--:|--:|
@@ -225,7 +225,9 @@ Qwen4 35B A3B con agenti diversi, secondo [Harness Leaderboard, Joel Niklaus](ht
 
 Nomi, negozi, prezzi, indirizzi e password nelle domande sono inventati. Quando serve cercare o agire, il modello lavora su un piccolo Internet finto e su file, server e calendari finti: non cambiano mai, quindi un modello provato oggi e uno provato tra un anno si confrontano.
 
-## Regole, uguali per ogni modello
+</details>
+
+<details><summary><b>Regole, uguali per ogni modello</b></summary>
 
 1. **Stesse domande per tutti**, nella stessa versione. Se una domanda cambia, cambia il numero di versione.
 2. **Una sola istruzione** prima di ogni domanda, uguale per tutti. Nessun esempio e nessun aiuto.
@@ -240,22 +242,30 @@ L'unica istruzione che riceve prima di ogni domanda:
 
 > Sei l'assistente di un utente italiano che scrive in fretta e spesso detta i messaggi. Rispondi in italiano, salvo richieste diverse. Se il messaggio chiede un formato preciso per la risposta, rispettalo alla lettera.
 
-## Come leggere il voto
+</details>
+
+<details><summary><b>Come leggere il voto</b></summary>
 
 - È la media delle categorie, pesate su quanto contano per me.
 - Se la differenza sta dentro il margine d'errore, due modelli sono alla pari.
 - Nelle domande a scelta i punti presi tirando a caso vengono tolti: chi risponde a caso prende circa 5.
 - Su OpenRouter un modello gira di solito a 4 o 8 bit: decide il fornitore. Sul PC di casa spesso va compresso di più, e può andare un po' peggio.
 
-## Perché non ci sono le domande
+</details>
+
+<details><summary><b>Perché non ci sono le domande</b></summary>
 
 Quello che si pubblica finisce nei testi con cui si addestrano i modelli nuovi. Con domande e risposte già viste il voto non direbbe più niente, quindi qui ci sono solo titoli, regole e voti.
 
-## Dati
+</details>
+
+<details><summary><b>Dati</b></summary>
 
 - [risultati/voti.csv](risultati/voti.csv): voti prova per prova.
-- [risultati/difficili.csv](risultati/difficili.csv): lavori difficili.
+- [risultati/difficili.csv](risultati/difficili.csv): PeraBench Hard.
 - [risultati/prestazioni.csv](risultati/prestazioni.csv): registro delle prestazioni.
 - [dati.json](dati.json): tutti i numeri del sito.
 
 Impronta delle domande di questa versione: `302cd5ca`. Due voti si confrontano quando l'impronta è la stessa.
+
+</details>
