@@ -8,7 +8,7 @@ Quale modello di AI conviene a chi scrive in italiano, online e in casa su una T
 
 ## Risultati
 
-11 modelli provati. Versione 1.2 delle domande, aggiornata il 29 dicembre 2026. Voto da 0 a 100 su 50 prove, quelle che hanno fatto tutti.
+15 modelli provati. Versione 1.2 delle domande, aggiornata il 29 dicembre 2026. Voto da 0 a 100 su 66 prove, quelle che hanno fatto tutti.
 
 <a href="https://marcoperazzolo.github.io/perabench/"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-it-scuro.svg"><img alt="Qualità e costo di ogni modello, con la linea di Pareto" src="grafici/costo-it-chiaro.svg" width="860"></picture></a>
 
@@ -16,17 +16,21 @@ Quale modello di AI conviene a chi scrive in italiano, online e in casa su una T
 
 | # | Modello | Voto | ± | Costo a prova | Tempo a prova | Pesi aperti |
 |--:|---|--:|--:|--:|--:|:-:|
-| 1 | Qwen4 35B A3B | **97,2** | 3,4 | 0,062 cent | 12 s | sì |
-| 2 | Inkling 2 Mini | **96,2** | 3,6 | 0,13 cent | 20 s | sì |
-| 3 | Gemma 4 31B | **83,7** | 7,5 | 0,043 cent | 4 s | sì |
-| 4 | GPT-6 Luna | **83,7** | 7,6 | – | 23 s | no |
-| 5 | Gemma 4 26B A4B | **71,4** | 9,0 | 0,02 cent | 5 s | sì |
-| · | Mistral 5 Nano | **98,2** | 3,7 | 0,04 cent | 8 s | sì |
-| · | gpt-oss-20b | **78,0** | 8,4 | 0,019 cent | 15 s | sì |
-| · | Nemotron 3.5 Lightning | **66,7** | 12,5 | 0,11 cent | 15 s | sì |
-| · | Flint 1.1 | **64,8** | 18,7 | gratis | 266 s | sì |
-| · | GLM 4.7 Flash | **61,5** | 10,9 | 0,23 cent | 55 s | sì |
-| · | LFM2.5-24B-A2B | **43,9** | 11,5 | 0,37 cent | 20 s | sì |
+| 1 | Muse Glimmer 1.5 | **96,9** | 1,8 | 0,3 cent | 8 s | sì |
+| 2 | Mistral 5 Nano | **94,7** | 4,0 | 0,071 cent | 17 s | sì |
+| 3 | Qwen4 35B A3B | **93,8** | 4,3 | 0,085 cent | 14 s | sì |
+| 4 | Inkling 2 Mini | **90,4** | 4,9 | 0,15 cent | 22 s | sì |
+| 5 | Qwen3.8 27B | **88,2** | 6,7 | 1 cent | 34 s | sì |
+| 6 | Gemma 4 31B | **84,4** | 5,8 | 0,044 cent | 4 s | sì |
+| 7 | Ternary Bonsai 2 27B | **84,1** | 6,7 | 0,42 cent | 268 s | sì |
+| 8 | GPT-6 Luna | **83,6** | 5,8 | – | 22 s | no |
+| 9 | Qwen3.6 35B A3B | **80,6** | 5,8 | 0,3 cent | 16 s | sì |
+| 10 | Gemma 4 26B A4B | **71,3** | 6,9 | 0,02 cent | 5 s | sì |
+| 11 | gpt-oss-20b | **66,5** | 6,8 | 0,059 cent | 19 s | sì |
+| 12 | Nemotron 3.5 Lightning | **62,8** | 8,6 | 0,14 cent | 19 s | sì |
+| 13 | GLM 4.7 Flash | **59,9** | 6,5 | 0,29 cent | 65 s | sì |
+| 14 | LFM2.5-24B-A2B | **41,9** | 7,9 | 0,4 cent | 21 s | sì |
+| · | Flint 1.1 | **75,6** | 8,9 | gratis | 296 s | sì |
 
 Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro: il suo voto non si confronta con gli altri. Il trattino nel costo segna chi è stato provato con un abbonamento. In casa il costo è la corrente.
 
@@ -40,17 +44,21 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 | Modello | Capire | Pianificare | Programmare | Cercare | Comprare | Viaggiare | Strumenti | Progetti lunghi | Assistente | Scrivere | Conoscenza | Soluzioni | Affidabile | Battute e lingua | Persone | Sapere | In inglese |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Qwen4 35B A3B | 96 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 73 | 100 | 100 | 97 | 90 | – | – | – | – |
-| Inkling 2 Mini | 100 | 100 | 100 | 100 | 100 | 92 | 80 | 100 | 96 | 100 | 100 | 88 | 87 | – | – | – | – |
-| Gemma 4 31B | 97 | 87 | 88 | 100 | 50 | 56 | 75 | 100 | 94 | 98 | 99 | 62 | 78 | – | – | – | – |
-| GPT-6 Luna | 88 | 89 | 90 | 92 | 52 | 41 | 100 | 100 | 75 | 99 | 100 | 66 | 90 | – | – | – | – |
-| Gemma 4 26B A4B | 88 | 66 | 100 | 50 | 50 | 22 | 60 | 92 | 73 | 100 | 100 | 40 | 68 | – | – | – | – |
-| Mistral 5 Nano | 100 | 93 | 100 | 100 | – | – | – | – | – | – | – | – | – | – | – | – | – |
-| gpt-oss-20b | 79 | 79 | 100 | – | – | – | – | 77 | 63 | 90 | 97 | 48 | 50 | – | – | – | – |
-| Nemotron 3.5 Lightning | 81 | 53 | 50 | 93 | 52 | – | 37 | 77 | 92 | 100 | 99 | 25 | 100 | – | – | – | – |
-| Flint 1.1 | 64 | 64 | 50 | 94 | – | – | – | – | – | – | – | – | – | – | – | – | – |
-| GLM 4.7 Flash | 82 | 72 | 44 | 91 | 26 | 0 | 52 | 68 | 91 | 100 | – | – | – | – | – | – | – |
-| LFM2.5-24B-A2B | 57 | 22 | 34 | 100 | 13 | 0 | 36 | 65 | 57 | 96 | 92 | 0 | – | – | – | – | – |
+| Muse Glimmer 1.5 | 100 | 100 | 100 | 100 | 100 | 100 | 96 | 100 | 100 | 100 | 100 | 88 | 94 | 88 | 100 | 76 | 100 |
+| Mistral 5 Nano | 100 | 93 | 100 | 100 | 83 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 94 | 72 | 75 | 90 | 100 |
+| Qwen4 35B A3B | 96 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 73 | 100 | 100 | 97 | 90 | 70 | 87 | 67 | 100 |
+| Inkling 2 Mini | 100 | 100 | 100 | 100 | 100 | 92 | 80 | 100 | 96 | 100 | 100 | 88 | 87 | 54 | 74 | 84 | 50 |
+| Qwen3.8 27B | 100 | 100 | 75 | 100 | 100 | 75 | 75 | 100 | 82 | 100 | 99 | 75 | 78 | 97 | 72 | 66 | 100 |
+| Gemma 4 31B | 97 | 87 | 88 | 100 | 43 | 56 | 75 | 100 | 94 | 98 | 99 | 62 | 78 | 92 | 87 | 82 | 100 |
+| Ternary Bonsai 2 27B | 100 | 71 | 75 | 100 | 100 | 88 | 100 | 100 | 92 | 97 | 99 | 75 | 91 | 57 | 66 | 35 | 78 |
+| GPT-6 Luna | 88 | 89 | 90 | 92 | 63 | 41 | 100 | 100 | 75 | 99 | 100 | 66 | 90 | 90 | 84 | 86 | 47 |
+| Qwen3.6 35B A3B | 96 | 89 | 69 | 100 | 52 | 36 | 65 | 85 | 94 | 100 | 100 | 84 | 74 | 83 | 94 | 88 | 72 |
+| Gemma 4 26B A4B | 88 | 66 | 100 | 50 | 36 | 22 | 60 | 92 | 73 | 100 | 100 | 40 | 68 | 86 | 76 | 62 | 78 |
+| gpt-oss-20b | 79 | 79 | 100 | 71 | 38 | 11 | 58 | 77 | 63 | 90 | 97 | 48 | 50 | 44 | 73 | 51 | 66 |
+| Nemotron 3.5 Lightning | 86 | 62 | 50 | 93 | 43 | 35 | 37 | 77 | 92 | 100 | 99 | 25 | 84 | 37 | 31 | 82 | 73 |
+| GLM 4.7 Flash | 82 | 72 | 44 | 86 | 23 | 0 | 52 | 68 | 75 | 100 | 86 | 26 | 84 | 54 | 60 | 71 | 66 |
+| LFM2.5-24B-A2B | 57 | 22 | 34 | 96 | 7 | 0 | 37 | 52 | 57 | 96 | 69 | 25 | 77 | 31 | 21 | 64 | 0 |
+| Flint 1.1 | 64 | 64 | 50 | 94 | 92 | 92 | 80 | 97 | 94 | 95 | 93 | 38 | 74 | – | – | – | – |
 
 </details>
 
@@ -58,17 +66,21 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 | Modello | Dove | Impostazioni |
 |---|---|---|
-| Qwen4 35B A3B | online | A 8 bit in 34 prove, a 4 bit in 13, a 16 bit in 5, temperatura e ragionamento di fabbrica, ragiona sempre, in media 1.604 token |
-| Inkling 2 Mini | online | A 4 bit in 52 prove, temperatura e ragionamento di fabbrica, ragiona in 46 prove su 52, in media 2.902 token |
-| Gemma 4 31B | online | A 4 bit in 32 prove, a bit non dichiarati in 20, temperatura e ragionamento di fabbrica, non ragiona |
+| Muse Glimmer 1.5 | online | A 4 bit in 42 prove, a bit non dichiarati in 26, temperatura e ragionamento di fabbrica, ragiona sempre, in media 1.381 token |
+| Mistral 5 Nano | online | A bit non dichiarati in 68 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 3.353 token |
+| Qwen4 35B A3B | online | A 8 bit in 49 prove, a 4 bit in 14, a 16 bit in 5, temperatura e ragionamento di fabbrica, ragiona sempre, in media 2.071 token |
+| Inkling 2 Mini | online | A 4 bit in 68 prove, temperatura e ragionamento di fabbrica, ragiona in 62 prove su 68, in media 3.783 token |
+| Qwen3.8 27B | online | A 4 bit in 33 prove, a 8 bit in 30, a 16 bit in 3, a bit non dichiarati in 2, temperatura e ragionamento di fabbrica, ragiona sempre, in media 5.045 token |
+| Gemma 4 31B | online | A 4 bit in 41 prove, a bit non dichiarati in 27, temperatura e ragionamento di fabbrica, non ragiona |
+| Ternary Bonsai 2 27B | online | A 4 bit in 66 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 6.604 token |
 | GPT-6 Luna | da programma | Ragionamento medio |
-| Gemma 4 26B A4B | online | A bit non dichiarati in 26 prove, a 4 bit in 20, a 8 bit in 2, a 16 bit in 2, temperatura e ragionamento di fabbrica, non ragiona |
-| Mistral 5 Nano | online | A bit non dichiarati in 12 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 1.946 token |
-| gpt-oss-20b | online | A 4 bit in 30 prove, a bit non dichiarati in 5, a 16 bit in 1, temperatura e ragionamento di fabbrica, ragiona sempre, in media 1.376 token |
-| Nemotron 3.5 Lightning | online | A 16 bit in 29 prove, a bit non dichiarati in 12, a 4 bit in 1, temperatura e ragionamento di fabbrica, ragiona sempre, in media 5.265 token |
-| Flint 1.1 | online | A 16 bit in 17 prove, temperatura e ragionamento di fabbrica, non ragiona |
-| GLM 4.7 Flash | online | A bit non dichiarati in 32 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 2.928 token |
-| LFM2.5-24B-A2B | online | A bit non dichiarati in 40 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 4.598 token |
+| Qwen3.6 35B A3B | online | A 8 bit in 68 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 4.234 token |
+| Gemma 4 26B A4B | online | A bit non dichiarati in 37 prove, a 4 bit in 24, a 8 bit in 5, a 16 bit in 2, temperatura e ragionamento di fabbrica, non ragiona |
+| gpt-oss-20b | online | A 4 bit in 46 prove, a bit non dichiarati in 14, a 16 bit in 7, temperatura e ragionamento di fabbrica, ragiona sempre, in media 1.868 token |
+| Nemotron 3.5 Lightning | online | A 16 bit in 40 prove, a bit non dichiarati in 18, a 4 bit in 10, temperatura e ragionamento di fabbrica, ragiona sempre, in media 5.800 token |
+| GLM 4.7 Flash | online | A bit non dichiarati in 68 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 3.471 token |
+| LFM2.5-24B-A2B | online | A bit non dichiarati in 68 prove, temperatura e ragionamento di fabbrica, ragiona sempre, in media 4.972 token |
+| Flint 1.1 | online | A 16 bit in 52 prove, temperatura e ragionamento di fabbrica, non ragiona |
 
 </details>
 
@@ -87,15 +99,15 @@ Il voto che conta per me è quello in casa: il mio benchmark sulla mia scheda, c
 
 | Modello | File | In casa | Online | Legge, token/s | Scrive, token/s | Corrente, $ al milione | OpenRouter, $ al milione |
 |---|---|--:|--:|--:|--:|--:|--:|
-| Qwen4 35B A3B | UD-IQ2\_S, 14,0 GB, contesto 128k | da provare | 97,2 | **200** | **29** | ~0,69 | 0,15 |
-| Inkling 2 Mini | UD-Q3\_K\_XL, 13,6 GB, contesto 256k | da provare | 96,2 | – | ~30 | ~0,66 | 0,10 |
-| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12,9 GB, contesto 64k | da provare | 71,4 | – | **28** | ~0,71 | 0,19 |
-| gpt-oss-20b | MXFP4, contesto 128k | da provare | – | – | **24** | ~0,83 | 0,13 |
+| Qwen4 35B A3B | UD-IQ2\_S, 14,0 GB, contesto 128k | da provare | 93,8 | **200** | **29** | ~0,69 | 0,15 |
+| Inkling 2 Mini | UD-Q3\_K\_XL, 13,6 GB, contesto 256k | da provare | 90,4 | – | ~30 | ~0,66 | 0,10 |
+| Qwen3.6 35B A3B | UD-Q3\_K\_S, 15,4 GB, contesto 64k | da provare | 80,6 | – | ~40 | ~0,50 | 0,90 |
+| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12,9 GB, contesto 64k | da provare | 71,3 | – | **28** | ~0,71 | 0,23 |
+| gpt-oss-20b | MXFP4, contesto 128k | da provare | 66,5 | – | **24** | ~0,83 | 0,13 |
+| GLM 4.7 Flash | UD-Q2\_K\_XL, 11,9 GB, contesto 75k | da provare | 59,9 | – | ~29 | ~0,69 | 0,40 |
+| LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14,9 GB, contesto 107k | da provare | 41,9 | – | ~34 | ~0,58 | 0,70 |
 | Flint 1.1 | UD-IQ3\_XXS, 14,6 GB, contesto 93k | da provare | – | – | ~45 | ~0,44 | gratis |
-| Qwen3.6 35B A3B | UD-Q3\_K\_S, 15,4 GB, contesto 64k | da provare | – | – | ~40 | ~0,50 | 0,90 |
-| LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14,9 GB, contesto 107k | da provare | – | – | ~34 | ~0,58 | 0,70 |
 | Qwen3.5-35B-A3B | Q3\_K\_S, 15,3 GB, contesto 73k | da provare | – | – | ~34 | ~0,58 | 1,00 |
-| GLM 4.7 Flash | UD-Q2\_K\_XL, 11,9 GB, contesto 75k | da provare | – | – | ~29 | ~0,69 | 0,40 |
 
 In grassetto le velocità misurate sul mio PC, con ~ le stime. I costi sono per un milione di token scritti. I voti in casa arrivano col primo giro sul mio PC.
 
@@ -107,19 +119,19 @@ Per ora ne ho montata una sola: queste sono tutte stime.
 
 | Modello | File | In casa | Online | Legge, token/s | Scrive, token/s | Corrente, $ al milione | OpenRouter, $ al milione |
 |---|---|--:|--:|--:|--:|--:|--:|
-| Qwen4 35B A3B | UD-Q6\_K, 29,2 GB, contesto 112k | – | 97,2 | – | ~20 | ~1,16 | 0,15 |
-| Inkling 2 Mini | UD-Q4\_K\_XL, 17,6 GB, contesto 256k | – | 96,2 | – | ~26 | ~0,90 | 0,10 |
-| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21,2 GB, contesto 256k | – | 71,4 | – | ~21 | ~1,11 | 0,19 |
+| Mistral 5 Nano | UD-IQ2\_XXS, 26,8 GB, contesto 256k | – | 94,7 | – | ~27 | ~0,86 | 0,12 |
+| Qwen4 35B A3B | UD-Q6\_K, 29,2 GB, contesto 112k | – | 93,8 | – | ~20 | ~1,16 | 0,15 |
+| Inkling 2 Mini | UD-Q4\_K\_XL, 17,6 GB, contesto 256k | – | 90,4 | – | ~26 | ~0,90 | 0,10 |
+| Qwen3.6 35B A3B | UD-Q6\_K, 29,3 GB, contesto 130k | – | 80,6 | – | ~29 | ~0,80 | 0,90 |
+| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21,2 GB, contesto 256k | – | 71,3 | – | ~21 | ~1,11 | 0,23 |
+| gpt-oss-20b | UD-Q8\_K\_XL, 13,2 GB, contesto 128k | – | 66,5 | – | ~23 | ~1,01 | 0,13 |
+| Nemotron 3.5 Lightning | UD-Q4\_K\_XL, 25,5 GB, contesto 256k | – | 62,8 | – | ~24 | ~0,97 | 0,16 |
+| GLM 4.7 Flash | UD-Q6\_K\_XL, 26,2 GB, contesto 82k | – | 59,9 | – | ~18 | ~1,29 | 0,40 |
+| LFM2.5-24B-A2B | UD-Q5\_K\_XL, 17,9 GB, contesto 125k | – | 41,9 | – | ~31 | ~0,75 | 0,70 |
 | Flint 1.1 | UD-Q4\_K\_XL, 25,1 GB, contesto 256k | – | – | – | ~39 | ~0,60 | gratis |
 | Qwen3 Coder Next | UD-IQ3\_S, 29,7 GB, contesto 79k | – | – | – | ~32 | ~0,73 | 0,80 |
-| LFM2.5-24B-A2B | UD-Q5\_K\_XL, 17,9 GB, contesto 125k | – | – | – | ~31 | ~0,75 | 0,70 |
-| Qwen3.6 35B A3B | UD-Q6\_K, 29,3 GB, contesto 130k | – | – | – | ~29 | ~0,80 | 0,90 |
-| Mistral 5 Nano | UD-IQ2\_XXS, 26,8 GB, contesto 256k | – | – | – | ~27 | ~0,86 | 0,12 |
 | Nemotron 3 Nano Omni | UD-Q5\_K\_S, 24,8 GB, contesto 250k | – | – | – | ~25 | ~0,93 | gratis |
 | Qwen3.5-35B-A3B | Q6\_K, 28,9 GB, contesto 171k | – | – | – | ~25 | ~0,93 | 1,00 |
-| Nemotron 3.5 Lightning | UD-Q4\_K\_XL, 25,5 GB, contesto 256k | – | – | – | ~24 | ~0,97 | 0,16 |
-| gpt-oss-20b | UD-Q8\_K\_XL, 13,2 GB, contesto 128k | – | – | – | ~23 | ~1,01 | 0,13 |
-| GLM 4.7 Flash | UD-Q6\_K\_XL, 26,2 GB, contesto 82k | – | – | – | ~18 | ~1,29 | 0,40 |
 
 </details>
 
