@@ -8,7 +8,7 @@ Quale modello di AI conviene a chi scrive in italiano, online e in casa su una T
 
 ## Risultati
 
-11 modelli provati. Versione 1.2 delle domande, aggiornata il 28 dicembre 2026. Voto da 0 a 100 su 50 prove, quelle che hanno fatto tutti.
+11 modelli provati. Versione 1.2 delle domande, aggiornata il 29 dicembre 2026. Voto da 0 a 100 su 50 prove, quelle che hanno fatto tutti.
 
 <a href="https://marcoperazzolo.github.io/perabench/"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-it-scuro.svg"><img alt="Qualità e costo di ogni modello, con la linea di Pareto" src="grafici/costo-it-chiaro.svg" width="860"></picture></a>
 
