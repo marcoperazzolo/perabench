@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-jS54kqneKABlUkZIqXU2cGkC1LmzhOdE0dBoXJ3AZ9k='; script-src 'sha256-PuM2JRM6MJSxV9v3IWBvOrEWp5QAii2V0MgC6ZxZ7Qk='; connect-src https://api.github.com https://openrouter.ai; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RBexFBBn3umWZp1rs8zTgM6UQUEP4EDGw2PXSLtDbjM='; script-src 'sha256-kdxLLYA92aoGV3H28ScR4hshzEU9znnQR2MxG0lpXQQ='; connect-src https://api.github.com https://openrouter.ai; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>PeraBench, area privata</title>
@@ -13,7 +13,7 @@
   --pagina: #f6f7f1; --foglio: #ffffff; --testo: #191919; --tenue: #5d6156; --linea: #e6e8df; --asse: #bfc3b5; --velo: #f0f2e8;
   --pera: #a9c23f; --foglia: #54691a; --zona: rgba(169, 194, 63, .16);
   --aperto: #257de0; --chiuso: #f47230; --giuste: #00b894; --nonso: #cfd2c6; --inventate: #ec4647;
-  --serie1: #257de0; --serie2: #f47230; --serie3: #00b894;
+  --serie1: #257de0; --serie2: #f47230; --serie3: #00b894; --serie0: #7d8175;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -21,7 +21,7 @@
     --pagina: #0c0d0a; --foglio: #191919; --testo: #efefef; --tenue: #a3a69b; --linea: #2f312b; --asse: #4b4e45; --velo: #25271f;
     --foglia: #bcd35a; --zona: rgba(169, 194, 63, .11);
     --aperto: #338ced; --chiuso: #e76624; --giuste: #00a888; --nonso: #4b4e45; --inventate: #eb6263;
-    --serie1: #338ced; --serie2: #e76624; --serie3: #00a888;
+    --serie1: #338ced; --serie2: #e76624; --serie3: #00a888; --serie0: #8f9387;
   }
 }
 * { box-sizing: border-box; }
@@ -119,7 +119,7 @@ ol.passi { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 8px; }
 <dialog id="conferma"></dialog>
 <script>
 "use strict";
-const D = {"repo":"marcoperazzolo/perabench-privato","casa":"https://github.com/marcoperazzolo/perabench-privato","lavori":{"online":"prova-modelli.yml","duro":"prova-difficile.yml","casa":"prova-in-casa.yml"},"segreto":"OPENROUTER_API_KEY","sito":"CHIAVE_SITO","api":"2026-03-10","tetto":4.0,"finalisti":4,"perche":{"Credito finito":"credito","Chiave rifiutata":"chiave","Spesa massima raggiunta":"tetto","Qualche modello non ha finito":"parziale","Modello spento in casa":"spento"},"gruppi":{"p100":["qwen/qwen4-35b-a3b","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","google/gemma-4-26b-a4b-it","google/gemma-4-31b-it","openai/gpt-oss-20b","z-ai/glm-4.7-flash","liquid/lfm-2.5-24b-a2b","qwen/qwen3.8-27b","prism-ml/ternary-bonsai-2-27b","qwen/qwen3.6-35b-a3b","meta/muse-glimmer-1.5","mistralai/mistral-5-nano","recursive/flint-v1.1:free"],"nuovi":["radixark/daisyrose-27b"],"aperti":["deepseek/deepseek-v4.1-flash-1214","moonshotai/kimi-k3.1-pro","z-ai/glm-5.4","mistralai/mistral-5-flash","mistralai/mistral-5-nano","tencent/hy4-flash","z-ai/glm-5.3-flash"],"economici":["qwen/qwen4-35b-a3b","deepseek/deepseek-v4.1-flash-1214","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","tencent/hy4-flash","mistralai/mistral-5-nano"],"gratis":["google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","nvidia/nemotron-3.5-lightning:free","recursive/flint-v1.1:free","z-ai/glm-5.3:free"],"frontiera":["anthropic/claude-opus-5.6","anthropic/claude-sonnet-5.6","openai/gpt-6.3-astra","openai/gpt-6.2-sol","google/gemini-4-neon","google/gemini-helium"]},"prove":[68,113],"token":[[519513,205600],[674153,337900]],"duro":{"lavori":14,"token":[16800000,504000],"ore":7.0,"agenti":{"codex":"Codex CLI","opencode":"OpenCode","claude":"Claude Code","pi":"Pi","qwen":"Qwen Code","mini":"mini-swe-agent","hermes":"Hermes Agent"}},"ore":[2.8555555555555556,4.6930555555555555]};
+const D = {"repo":"marcoperazzolo/perabench-privato","casa":"https://github.com/marcoperazzolo/perabench-privato","lavori":{"online":"prova-modelli.yml","duro":"prova-difficile.yml","casa":"prova-in-casa.yml"},"segreto":"OPENROUTER_API_KEY","sito":"CHIAVE_SITO","api":"2026-03-10","tetto":4.0,"finalisti":4,"perche":{"Credito finito":"credito","Chiave rifiutata":"chiave","Spesa massima raggiunta":"tetto","Qualche modello non ha finito":"parziale","Modello spento in casa":"spento"},"gruppi":{"p100":["qwen/qwen4-35b-a3b","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","google/gemma-4-26b-a4b-it","google/gemma-4-31b-it","openai/gpt-oss-20b","z-ai/glm-4.7-flash","liquid/lfm-2.5-24b-a2b","qwen/qwen3.8-27b","prism-ml/ternary-bonsai-2-27b","qwen/qwen3.6-35b-a3b","meta/muse-glimmer-1.5","mistralai/mistral-5-nano","recursive/flint-v1.1:free"],"nuovi":["radixark/daisyrose-27b"],"aperti":["deepseek/deepseek-v4.1-flash-1214","moonshotai/kimi-k3.1-pro","z-ai/glm-5.4","mistralai/mistral-5-flash","mistralai/mistral-5-nano","tencent/hy4-flash","z-ai/glm-5.3-flash"],"economici":["qwen/qwen4-35b-a3b","deepseek/deepseek-v4.1-flash-1214","thinkingmachines/inkling-2-mini","nvidia/nemotron-3.5-lightning","tencent/hy4-flash","mistralai/mistral-5-nano"],"gratis":["google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","nvidia/nemotron-3.5-lightning:free","recursive/flint-v1.1:free","z-ai/glm-5.3:free"],"frontiera":["anthropic/claude-opus-5.6","anthropic/claude-opus-5.5","openai/gpt-5.6-sol","openai/gpt-6.1-sol","openai/gpt-6.2-sol","anthropic/claude-sonnet-5.6","google/gemini-4-neon"]},"prove":[68,113],"token":[[519513,205600],[674153,337900]],"duro":{"lavori":14,"token":[16800000,504000],"ore":7.0,"agenti":{"codex":"Codex CLI","opencode":"OpenCode","claude":"Claude Code","pi":"Pi","qwen":"Qwen Code","mini":"mini-swe-agent","hermes":"Hermes Agent"}},"ore":[2.8555555555555556,4.6930555555555555]};
 const GITHUB = "https://api.github.com", OPENROUTER = "https://openrouter.ai/api/v1";
 const $ = (s) => document.querySelector(s);
 
@@ -150,7 +150,7 @@ const TESTI = {
     non_chiave: "Non sembra una chiave di OpenRouter: comincia con «sk-or-».", rifiutata: "OpenRouter non riconosce questa chiave.", tolta: "Cancellata.",
     messa: (c) => "Funziona, ed è salvata." + (c === null ? " Non ha un limite di spesa: conviene metterlo su OpenRouter." : " Le restano " + c + "."),
     dove_giro: "Dove", dovi: { online: "Online", casa: "Sul PC di casa" }, casa_sotto: "Prova il modello acceso adesso sul PC, quello con la P100. È gratis.", casa_spiega: { velocita: () => "Due minuti: misura solo quanto va il PC adesso e lo scrive nel registro. I voti restano quelli.", veloce: (v, a, o) => v + " prove, circa " + o + " ore.", completo: (v, a, o) => "Tutte le " + (v + a) + " prove, circa " + o + " ore.", difficile: () => D.duro.lavori + " lavori interi, circa " + Math.round(D.duro.ore) + " ore. È una stima: dipende da quanto ragiona." },
-    livello: "Che prove", livelli: { giorno: "Ogni giorno", duro: "Lavori difficili" }, agente: "Chi lavora", solo: "Il modello da solo", agente_sotto: "Lo stesso modello con un agente diverso può andare parecchio meglio o peggio.", spiega_duro: (n) => n + " lavori interi, corretti con test nascosti. Classifica a parte.",
+    livello: "Che prove", livelli: { giorno: "PeraBench", duro: "PeraBench Hard" }, pensa: "Thinking", fabbrica: "Di fabbrica", tutti_livelli: "Tutti i livelli", pensa_sotto: "Ogni livello è un voto a parte. Chi non ha quel livello usa il suo.", agente: "Chi lavora", solo: "Il modello da solo", agente_sotto: "Lo stesso modello con un agente diverso può andare parecchio meglio o peggio.", spiega_duro: (n) => n + " lavori interi, corretti con test nascosti. Classifica a parte.",
     casa_conferma: "Parte sul PC di casa, col modello acceso adesso. Non costa niente. Lo avvio?", casa_partito: "Mandato al PC di casa. Puoi chiudere la pagina: va avanti da solo.", casa_coda: "aspetta il PC di casa", casa_aspetta: "Comincia da solo quando il PC è acceso e collegato. Dopo 24 ore senza PC si annulla.",
     giro: "Nuovo giro", quali: "Quali modelli", gruppi: { p100: "Adatti alla P100", nuovi: "Nuovi, adatti alla P100", aperti: "Aperti, i più grandi", economici: "Economici", gratis: "Gratis", frontiera: "I più bravi in assoluto" }, io: "Li scelgo io",
     cerca: "Cerca un modello", cerca_es: "per esempio qwen, gpt, gemma", prezzo: (a, b) => a + " / " + b + " $", prezzi: "Accanto c'è il prezzo di un milione di token: letti / scritti.", togli: "Togli", nessuno: "Nessun modello con questo nome.", vuoto: "Adesso non c'è nessun modello nuovo da provare.",
@@ -178,7 +178,7 @@ const TESTI = {
     non_chiave: "This doesn't look like an OpenRouter key: it starts with \"sk-or-\".", rifiutata: "OpenRouter doesn't recognise this key.", tolta: "Deleted.",
     messa: (c) => "It works, and it is saved." + (c === null ? " It has no spending limit: better set one on OpenRouter." : " It has " + c + " left."),
     dove_giro: "Where", dovi: { online: "Online", casa: "On the home PC" }, casa_sotto: "It tests the model running right now on the PC with the P100. It's free.", casa_spiega: { velocita: () => "Two minutes: it only measures how fast the PC is right now and logs it. Scores stay as they are.", veloce: (v, a, o) => v + " tests, about " + o + " hours.", completo: (v, a, o) => "All " + (v + a) + " tests, about " + o + " hours.", difficile: () => D.duro.lavori + " whole jobs, about " + Math.round(D.duro.ore) + " hours. It's an estimate: it depends on how much it reasons." },
-    livello: "Which tests", livelli: { giorno: "Everyday", duro: "Hard jobs" }, agente: "Who does the work", solo: "The model on its own", agente_sotto: "The same model can do much better or worse with a different agent.", spiega_duro: (n) => n + " whole jobs, marked with hidden tests. Separate ranking.",
+    livello: "Which tests", livelli: { giorno: "PeraBench", duro: "PeraBench Hard" }, pensa: "Thinking", fabbrica: "Default", tutti_livelli: "Every level", pensa_sotto: "Each level gets its own score. Models without that level use their own.", agente: "Who does the work", solo: "The model on its own", agente_sotto: "The same model can do much better or worse with a different agent.", spiega_duro: (n) => n + " whole jobs, marked with hidden tests. Separate ranking.",
     casa_conferma: "It starts on the home PC, on the model running right now. It costs nothing. Go ahead?", casa_partito: "Sent to the home PC. You can close the page: it carries on by itself.", casa_coda: "waiting for the home PC", casa_aspetta: "It starts by itself once the PC is on and connected. After 24 hours without the PC it is cancelled.",
     giro: "New round", quali: "Which models", gruppi: { p100: "Fit for the P100", nuovi: "New, fit for the P100", aperti: "Open, the biggest", economici: "Cheap", gratis: "Free", frontiera: "The very best" }, io: "I'll choose them",
     cerca: "Search for a model", cerca_es: "for example qwen, gpt, gemma", prezzo: (a, b) => "$" + a + " / " + b, prezzi: "Next to each name: the price of a million tokens, read / written.", togli: "Remove", nessuno: "No model with this name.", vuoto: "There is no new model to test right now.",
@@ -195,7 +195,7 @@ const TESTI = {
     fondo: "Token and key stay only in this page's memory and go only to GitHub and OpenRouter. They are gone when you close it.", dollari: (x) => "$" + x,
   },
 };
-const S = { lingua: "it", livello: "giorno", agente: "", dove: "online", modoCasa: "veloce", nota: "", codice: "", segreti: {}, giri: [], perche: {}, elenco: null, gruppo: "p100", scelti: [], cerca: "", modo: "automatico", tetto: D ? D.tetto : 3, esiti: {}, aperta: false };
+const S = { lingua: "it", livello: "giorno", pensa: "", agente: "", dove: "online", modoCasa: "veloce", nota: "", codice: "", segreti: {}, giri: [], perche: {}, elenco: null, gruppo: "p100", scelti: [], cerca: "", modo: "automatico", tetto: D ? D.tetto : 3, esiti: {}, aperta: false };
 const T = () => TESTI[S.lingua];
 const num = (x, c = 2) => x.toLocaleString(S.lingua, { minimumFractionDigits: c, maximumFractionDigits: c });
 const soldi = (x) => T().dollari(num(x));
@@ -406,7 +406,7 @@ function disegnaStima() {
   if (!posto) return;
   const quali = modelli(), [v, a] = D.prove;
   if (!S.elenco || !quali.length) return posto.replaceChildren(h("span", { class: "tenue" }, S.elenco ? S.gruppo ? T().vuoto : T().scegli : T().attendi));
-  const spesa = stima(), spariti = quali.filter((id) => !S.elenco.has(id));
+  const spesa = stima() * (S.pensa === "tutti" ? 5 : S.pensa === "xhigh" || S.pensa === "max" ? 2 : 1), spariti = quali.filter((id) => !S.elenco.has(id));
   posto.replaceChildren(h("div", { class: "tenue piccolo" }, T().previsto), h("b", {}, T().massimo(soldi(spesa))), h("p", { class: "tenue piccolo" }, spesa > S.tetto ? T().corto : T().fatte),
     ...(spariti.length ? [h("p", { class: "tenue piccolo" }, T().spariti(spariti.map(nomeDi).join(", ")))] : []));
   $("#nomi").textContent = S.gruppo ? quali.map(nomeDi).join(", ") : "";
@@ -432,8 +432,8 @@ async function avvia() {
   if (!quali.length) throw new Error(S.gruppo ? T().vuoto : T().scegli);
   if (!(S.tetto >= 0.1 && S.tetto <= 100)) throw new Error(T().tetto_male);
   if (!await chiedi(T().conferma(quali.length, soldi(S.tetto)), T().si)) return di("giro", "");
-  if (S.livello === "duro") await github("POST", "workflows/" + D.lavori.duro + "/dispatches", { ref: "main", inputs: { gruppo: S.gruppo || "p100", modelli: S.gruppo ? "" : quali.join(","), agenti: S.agente, spesa_massima: String(S.tetto) } });
-  else await github("POST", "workflows/" + D.lavori.online + "/dispatches", { ref: "main", inputs: { gruppo: S.gruppo || "p100", modelli: S.gruppo ? "" : quali.join(","), modo: S.modo, spesa_massima: String(S.tetto) } });
+  if (S.livello === "duro") await github("POST", "workflows/" + D.lavori.duro + "/dispatches", { ref: "main", inputs: { gruppo: S.gruppo || "p100", modelli: S.gruppo ? "" : quali.join(","), agenti: S.agente, ragionamento: S.pensa, spesa_massima: String(S.tetto) } });
+  else await github("POST", "workflows/" + D.lavori.online + "/dispatches", { ref: "main", inputs: { gruppo: S.gruppo || "p100", modelli: S.gruppo ? "" : quali.join(","), modo: S.modo, ragionamento: S.pensa, spesa_massima: String(S.tetto) } });
   di("giro", T().partito, "bene");
   setTimeout(aggiorna, 2500);
 }
@@ -462,6 +462,7 @@ function riquadroGiro() {
     S.gruppo ? null : cercatore(),
     S.livello === "duro" ? h("label", {}, T().agente, h("select", { onchange: (e) => { S.agente = e.target.value; } }, h("option", { value: "", selected: !S.agente }, T().solo), Object.entries(D.duro.agenti).map(([k, n]) => h("option", { value: k, selected: k === S.agente }, n))), h("small", {}, T().agente_sotto), h("small", { id: "spiega" })) :
     h("div", { class: "campo" }, T().modo, scelte(T().modo, Object.fromEntries(Object.entries(T().modi).filter(([m]) => m !== "velocita" && m !== "difficile")), S.modo, (k) => { S.modo = k; }), h("small", { id: "spiega" })),
+    h("label", {}, T().pensa, h("select", { onchange: (e) => { S.pensa = e.target.value; disegnaStima(); } }, [["", T().fabbrica], ...["low", "medium", "high", "xhigh", "max"].map((x) => [x, x]), ["tutti", T().tutti_livelli]].map(([v, n]) => h("option", { value: v, selected: v === S.pensa }, n))), h("small", {}, T().pensa_sotto)),
     h("label", {}, T().tetto, h("span", { class: "dollari" }, h("input", { type: "number", inputmode: "decimal", min: "0.1", max: "100", step: "0.1", value: S.tetto, oninput: (e) => { S.tetto = Number(e.target.value); disegnaStima(); } }), "$"), h("small", {}, T().tetto_nota)),
     h("div", { class: "previsto", id: "stima" }), tasto, esito("giro")));
 }
