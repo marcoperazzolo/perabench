@@ -86,15 +86,15 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 ## Lavori difficili
 
-14 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 1.1. Classifica a parte: questi voti non si confrontano con quelli qui sopra. I lavori sono pochi, quindi contano solo le differenze grandi.
+17 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 2.0. Classifica a parte: questi voti non si confrontano con quelli qui sopra. I lavori sono pochi, quindi contano solo le differenze grandi.
 
-| # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Ragionare | Costo a lavoro | Minuti a lavoro |
-|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 | Qwen4 35B A3B | nessuno | **87,7** | 8,4 | 94 | 94 | 94 | 66 | 1,4 cent | 3,2 |
-| 2 | GPT-6 Luna | Codex CLI 0.166.0 | **69,8** | 14,1 | 83 | 87 | 45 | 52 | – | 2,2 |
-| · | Mistral 5 Nano | nessuno | **100,0** | 0,0 | 100 | 100 | 100 | 100 | 1,5 cent | 3,0 |
-| · | Inkling 2 Mini | nessuno | **43,9** | 26,0 | 50 | 25 | 61 | – | 1,9 cent | 4,0 |
-| · | gpt-oss-20b | nessuno | **4,5** | 10,1 | 12 | 0 | 0 | – | 0,55 cent | 4,5 |
+| # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Ragionare | Al limite | Costo a lavoro | Minuti a lavoro |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| · | Mistral 5 Nano | nessuno | **100,0** | 0,0 | 100 | 100 | 100 | 100 | – | 1,5 cent | 3,0 |
+| · | Qwen4 35B A3B | nessuno | **87,4** | 8,5 | 94 | 94 | 94 | 66 | – | 1,4 cent | 3,2 |
+| · | GPT-6 Luna | Codex CLI 0.166.0 | **70,0** | 14,2 | 83 | 87 | 45 | 52 | – | – | 2,2 |
+| · | Inkling 2 Mini | nessuno | **43,7** | 26,1 | 50 | 25 | 61 | – | – | 1,9 cent | 4,0 |
+| · | gpt-oss-20b | nessuno | **4,7** | 10,1 | 12 | 0 | 0 | – | – | 0,55 cent | 4,5 |
 
 ## Su una Tesla P100
 

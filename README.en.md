@@ -86,15 +86,15 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 ## Hard jobs
 
-14 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 1.1. A separate ranking: these scores can't be compared with the ones above. The jobs are few, so only big gaps count.
+17 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 2.0. A separate ranking: these scores can't be compared with the ones above. The jobs are few, so only big gaps count.
 
-| # | Model | Agent | Score | ± | Code | Projects | Server | Reasoning | Cost per job | Minutes per job |
-|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 | Qwen4 35B A3B | none | **87.7** | 8.4 | 94 | 94 | 94 | 66 | 1.4¢ | 3.2 |
-| 2 | GPT-6 Luna | Codex CLI 0.166.0 | **69.8** | 14.1 | 83 | 87 | 45 | 52 | – | 2.2 |
-| · | Mistral 5 Nano | none | **100.0** | 0.0 | 100 | 100 | 100 | 100 | 1.5¢ | 3.0 |
-| · | Inkling 2 Mini | none | **43.9** | 26.0 | 50 | 25 | 61 | – | 1.9¢ | 4.0 |
-| · | gpt-oss-20b | none | **4.5** | 10.1 | 12 | 0 | 0 | – | 0.55¢ | 4.5 |
+| # | Model | Agent | Score | ± | Code | Projects | Server | Reasoning | At the limit | Cost per job | Minutes per job |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| · | Mistral 5 Nano | none | **100.0** | 0.0 | 100 | 100 | 100 | 100 | – | 1.5¢ | 3.0 |
+| · | Qwen4 35B A3B | none | **87.4** | 8.5 | 94 | 94 | 94 | 66 | – | 1.4¢ | 3.2 |
+| · | GPT-6 Luna | Codex CLI 0.166.0 | **70.0** | 14.2 | 83 | 87 | 45 | 52 | – | – | 2.2 |
+| · | Inkling 2 Mini | none | **43.7** | 26.1 | 50 | 25 | 61 | – | – | 1.9¢ | 4.0 |
+| · | gpt-oss-20b | none | **4.7** | 10.1 | 12 | 0 | 0 | – | – | 0.55¢ | 4.5 |
 
 ## On a Tesla P100
 
