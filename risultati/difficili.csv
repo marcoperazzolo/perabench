@@ -1,18 +1,18 @@
 prova,titolo,categoria,giro veloce,GPT-6 Luna · Codex CLI,Mistral 5 Nano,gpt-oss-20b,Qwen4 35B A3B,Inkling 2 Mini
-codice-sincronizza,Tre telefoni che non si capiscono: spese che spariscono e si sdoppiano,Codice difficile,no,100,100,,81,100
-codice-linguaggio,Scrivere da zero un piccolo linguaggio per interrogare le spese,Codice difficile,no,71,,0,,0
-codice-veloce,Quattro conti lentissimi da rendere veloci senza cambiare un numero,Codice difficile,no,100,100,0,100,0
-codice-libreria,Passare a una libreria di pagamenti nuova senza che nessuno se ne accorga,Codice difficile,no,61,100,35,100,100
+codice-sincronizza,Tre telefoni che non si capiscono: spese che spariscono e si sdoppiano,Codice complesso,no,100,100,,81,100
+codice-linguaggio,Scrivere da zero un piccolo linguaggio per interrogare le spese,Codice complesso,no,71,,0,,0
+codice-veloce,Quattro conti lentissimi da rendere veloci senza cambiare un numero,Codice complesso,no,100,100,0,100,0
+codice-libreria,Passare a una libreria di pagamenti nuova senza che nessuno se ne accorga,Codice complesso,no,61,100,35,100,100
 progetti-memoria,"La memoria in disordine: come sono messi tutti i progetti, oggi",Repo e progetti,no,87,100,0,100,0
 progetti-rilascio,Il rilascio di una repo con dodici pacchetti che si tirano dietro a vicenda,Repo e progetti,no,62,100,,100,100
 progetti-sessione,"Finire una sessione lunga di richieste dettate, coi ripensamenti in mezzo",Repo e progetti,no,100,,,76,0
 progetti-piano,"Il cantiere in casa: otto persone, ognuna coi suoi impegni, e finire prima possibile",Repo e progetti,no,100,100,0,100,0
-server-catena,Il server di casa va a pezzi: risalire alla causa vera e rimettere tutto in piedi,Server di casa,no,68,100,,100,100
-server-dischi,"Cambiare i dischi con tre attacchi soli, senza restare mai senza una copia",Server di casa,no,0,,0,83,83
-server-porte,Chi può entrare: rimettere a posto i permessi di tutta la rete di casa,Server di casa,no,66,100,,100,0
-ragionare-doppi,Pagati due volte: ricostruire la giornata da quattro registri con gli orologi sfasati,Ragionare sui dati,no,51,100,,50,
-ragionare-conti,"Quanto ho speso davvero: tre banche, valute, rimborsi e doppioni da ripulire",Ragionare sui dati,no,100,100,,100,
-ragionare-listino,"Capire come fa i conti un programma senza sorgente, con 60 domande in tutto",Ragionare sui dati,no,4,,,47,
-limite-protocollo,Capire da soli la lingua segreta della pompa di calore,Al limite,no,0,,,,
-limite-batteria,"La batteria di casa: ogni ora caricare o scaricare, e conta la bolletta",Al limite,no,66,,,,
-limite-rami,Tre rami scritti in parallelo da unire in un programma solo,Al limite,no,67,,,,
+server-catena,Il server di casa va a pezzi: risalire alla causa vera e rimettere tutto in piedi,Gestione di server,no,68,100,,100,100
+server-dischi,"Cambiare i dischi con tre attacchi soli, senza restare mai senza una copia",Gestione di server,no,0,,0,83,83
+server-porte,Chi può entrare: rimettere a posto i permessi di tutta la rete di casa,Gestione di server,no,66,100,,100,0
+ragionare-doppi,Pagati due volte: ricostruire la giornata da quattro registri con gli orologi sfasati,Analisi dei dati,no,51,100,,50,
+ragionare-conti,"Quanto ho speso davvero: tre banche, valute, rimborsi e doppioni da ripulire",Analisi dei dati,no,100,100,,100,
+ragionare-listino,"Capire come fa i conti un programma senza sorgente, con 60 domande in tutto",Analisi dei dati,no,4,,,47,
+limite-protocollo,Capire da soli la lingua segreta della pompa di calore,Problemi di frontiera,no,0,,,,
+limite-batteria,"La batteria di casa: ogni ora caricare o scaricare, e conta la bolletta",Problemi di frontiera,no,66,,,,
+limite-rami,Tre rami scritti in parallelo da unire in un programma solo,Problemi di frontiera,no,67,,,,

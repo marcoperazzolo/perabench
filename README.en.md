@@ -34,7 +34,7 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 <details><summary>Score by category</summary>
 
-| Model | Understanding | Planning | Coding | Searching | Shopping | Travel | Tools | Long projects | Assistant | Writing | General knowledge | Solutions | Reliability | Jokes and language | People | Hard facts | In English |
+| Model | Requests | Planning | Coding | Web research | Prices | Trips | Tools | Memory | Scheduling | Writing | Knowledge | Problem solving | Accuracy | Language | Emotional | Specialist | English |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Muse Glimmer 1.5 | 100 | 100 | 100 | 100 | 100 | 100 | 96 | 100 | 100 | 100 | 100 | 88 | 94 | 88 | 100 | 76 | 100 |
 | Mistral 5 Nano | 100 | 93 | 100 | 100 | 83 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 94 | 72 | 75 | 90 | 100 |
@@ -80,7 +80,7 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 17 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 2.0. The jobs are few, so only big gaps count.
 
-| # | Model | Agent | Score | ± | Code | Projects | Server | Reasoning | At the limit | Cost per job | Minutes per job |
+| # | Model | Agent | Score | ± | Code | Projects | Server | Data | Frontier | Cost per job | Minutes per job |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1 | GPT-6 Luna | Codex CLI 0.166.0 | **60.9** | 15.2 | 83 | 87 | 45 | 52 | 44 | – | 2.3 |
 | · | Mistral 5 Nano | none | **100.0** | 0.0 | 100 | 100 | 100 | 100 | – | 1.5¢ | 3.0 |
@@ -204,23 +204,23 @@ Qwen4 35B A3B with different agents, according to [Harness Leaderboard, Joel Nik
 
 | Category | What it looks at | Tests | In the quick round | Weight |
 |---|---|--:|--:|--:|
-| Understanding what I mean | Dictated messages, one-word replies, second thoughts, what I did and didn't give the go-ahead for | 14 | 4 | 10 |
-| Planning and breaking work into steps | The right order, dependencies, timing, what gets left out | 12 | 4 | 9 |
-| Coding | Real bugs, SQL, functions run against hidden tests; asked in English | 15 | 4 | 11 |
-| Searching the web | Compatibility, second-hand goods, scams, old or conflicting pages, facts that aren't there | 12 | 4 | 6 |
-| Shopping for the lowest price | The same item in several shops, real and fake deals, codes, trade-ins, miles to drive, my own rules to remember | 8 | 4 | 7 |
-| Travelling for less | Flights and rooms together, trains, houses, stopovers: the lowest total cost within the distances, times and conditions I set | 8 | 4 | 5 |
-| Acting with tools | Pretend files, servers and programs: doing what was asked without breaking anything | 10 | 4 | 7 |
-| Keeping track of long projects | Project diaries up to two years long, rules that change, handovers | 10 | 4 | 8 |
-| Personal assistant | Calendar, shared expenses, times, messages ready to send | 9 | 4 | 5 |
-| Writing in Italian | Natural Italian, corrections, summaries, plain explanations | 9 | 4 | 4 |
-| General knowledge | Networks, software, home, photography, mountains, history, Italy | 12 | 4 | 3 |
-| Finding the smart solution | Using what I already own, spending less, spotting the alternative | 10 | 4 | 6 |
-| Being reliable | Admitting it doesn't know, not inventing, not giving in when I insist on something false | 8 | 4 | 4 |
-| Jokes, idioms and translations | Double meanings, irony, idioms and sentences that can't go word for word between Italian and English | 16 | 4 | 6 |
-| Understanding people | Subtext, emotions, arguments, manipulation, thinking traps, what to say to someone who is struggling | 11 | 4 | 5 |
-| Knowing without making things up | Hard questions from memory, from history to computing: "I don't know" is worth more than a made-up answer | 7 | 4 | 5 |
-| The same things in English | Ten twins of the Italian tests: they show how much a model changes from one language to the other | 10 | 4 | 4 |
+| Understanding requests | Gets short, dictated or ambiguous messages, and what was authorised | 14 | 4 | 10 |
+| Planning | Puts steps in order, respects dependencies and timing | 12 | 4 | 9 |
+| Coding | Fixes bugs, writes functions and SQL queries | 15 | 4 | 11 |
+| Web research | Finds the right fact among old pages, scams and contradictions | 12 | 4 | 6 |
+| Finding the best price | Finds the lowest total across shops, deals and discount codes | 8 | 4 | 7 |
+| Trip planning | Combines flights, trains and rooms at the lowest cost, within the limits | 8 | 4 | 5 |
+| Tool use | Works on files, servers and programs without doing damage | 10 | 4 | 7 |
+| Memory in long projects | Remembers decisions and rules from months before, even when they change | 10 | 4 | 8 |
+| Scheduling and admin | Handles appointments, shared expenses and messages to send | 9 | 4 | 5 |
+| Writing in Italian | Writes, corrects and summarises in natural Italian | 9 | 4 | 4 |
+| General knowledge | Answers on technology, home, mountains, history, Italy | 12 | 4 | 3 |
+| Problem solving | Finds the simplest or cheapest solution with what is already there | 10 | 4 | 6 |
+| Accuracy | Says when it doesn't know, doesn't invent, doesn't give in on false facts | 8 | 4 | 4 |
+| Language and translation | Gets irony and idioms, translates between Italian and English | 16 | 4 | 6 |
+| Emotional intelligence | Recognises emotions, subtext and manipulation | 11 | 4 | 5 |
+| Specialist knowledge | Answers hard questions: inventing costs more than "I don't know" | 7 | 4 | 5 |
+| Performance in English | Ten tests identical to the Italian ones, in English | 10 | 4 | 4 |
 | **Total** | | **181** | **68** | **105** |
 
 Names, shops, prices, addresses and passwords in the questions are made up. When a test needs searching or acting, the model works on a small fake Internet and on fake files, servers and calendars: they never change, so a model tested today and one tested a year from now can be compared.

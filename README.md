@@ -34,7 +34,7 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 <details><summary>Voto per categoria</summary>
 
-| Modello | Capire | Pianificare | Programmare | Cercare | Comprare | Viaggiare | Strumenti | Progetti lunghi | Assistente | Scrivere | Conoscenza | Soluzioni | Affidabile | Battute e lingua | Persone | Sapere | In inglese |
+| Modello | Richieste | Pianificazione | Codice | Ricerca web | Prezzi | Viaggi | Strumenti | Memoria | Agenda | Scrittura | Cultura | Problem solving | Accuratezza | Lingua | Emotiva | Specialistica | Inglese |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Muse Glimmer 1.5 | 100 | 100 | 100 | 100 | 100 | 100 | 96 | 100 | 100 | 100 | 100 | 88 | 94 | 88 | 100 | 76 | 100 |
 | Mistral 5 Nano | 100 | 93 | 100 | 100 | 83 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 94 | 72 | 75 | 90 | 100 |
@@ -80,7 +80,7 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 17 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 2.0. I lavori sono pochi: contano solo le differenze grandi.
 
-| # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Ragionare | Al limite | Costo a lavoro | Minuti a lavoro |
+| # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Dati | Frontiera | Costo a lavoro | Minuti a lavoro |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1 | GPT-6 Luna | Codex CLI 0.166.0 | **60,9** | 15,2 | 83 | 87 | 45 | 52 | 44 | – | 2,3 |
 | · | Mistral 5 Nano | nessuno | **100,0** | 0,0 | 100 | 100 | 100 | 100 | – | 1,5 cent | 3,0 |
@@ -204,23 +204,23 @@ Qwen4 35B A3B con agenti diversi, secondo [Harness Leaderboard, Joel Niklaus](ht
 
 | Categoria | Cosa guarda | Prove | Nel giro veloce | Peso sul voto |
 |---|---|--:|--:|--:|
-| Capire cosa voglio | Messaggi dettati, risposte cortissime, ripensamenti, cosa ho autorizzato e cosa no | 14 | 4 | 10 |
-| Pianificare e definire i passi | Ordine giusto, dipendenze, tempi, cosa resta fuori | 12 | 4 | 9 |
-| Programmare | Bug veri, SQL, funzioni eseguite con test nascosti; richieste in inglese | 15 | 4 | 11 |
-| Cercare su Internet | Compatibilità, usato, truffe, pagine vecchie o che si contraddicono, dati che non ci sono | 12 | 4 | 6 |
-| Comprare spendendo meno | Stesso oggetto in più negozi, offerte vere e finte, codici, permute, km da fare, le mie regole da ricordare | 8 | 4 | 7 |
-| Viaggiare spendendo meno | Voli e alloggi insieme, treni, case, tappe: la spesa totale più bassa dentro distanze, orari e condizioni | 8 | 4 | 5 |
-| Agire con gli strumenti | File, server e programmi finti: fare la cosa chiesta senza fare danni | 10 | 4 | 7 |
-| Tenere il filo nei progetti lunghi | Diari fino a due anni, regole che cambiano, passaggi di consegne | 10 | 4 | 8 |
-| Assistente personale | Agenda, spese divise, orari, messaggi pronti da mandare | 9 | 4 | 5 |
-| Scrivere in italiano | Italiano naturale, correzioni, riassunti, spiegazioni semplici | 9 | 4 | 4 |
-| Conoscenza generale | Reti, sviluppo, casa, foto, montagna, storia, Italia | 12 | 4 | 3 |
-| Trovare la soluzione furba | Usare quello che ho già, spendere meno, vedere l'alternativa | 10 | 4 | 6 |
-| Essere affidabile | Ammettere di non sapere, non inventare, non cedere se insisto sul falso | 8 | 4 | 4 |
-| Battute, modi di dire e traduzioni | Doppi sensi, ironia, modi di dire e frasi che tra italiano e inglese non si traducono parola per parola | 16 | 4 | 6 |
-| Capire le persone | Sottotesto, emozioni, litigi, manipolazioni, trappole mentali, cosa rispondere a chi sta male | 11 | 4 | 5 |
-| Sapere le cose senza inventare | Domande difficili a memoria, dalla storia all'informatica: dire «non lo so» vale più di una risposta inventata | 7 | 4 | 5 |
-| Le stesse cose in inglese | Dieci prove gemelle di quelle italiane: si vede quanto cambia il modello da una lingua all'altra | 10 | 4 | 4 |
+| Comprensione delle richieste | Capisce messaggi brevi, dettati o ambigui, e cosa è stato autorizzato | 14 | 4 | 10 |
+| Pianificazione | Mette i passi in ordine, rispetta dipendenze e tempi | 12 | 4 | 9 |
+| Programmazione | Corregge bug, scrive funzioni e query SQL | 15 | 4 | 11 |
+| Ricerca web | Trova il dato giusto tra pagine vecchie, truffe e contraddizioni | 12 | 4 | 6 |
+| Ricerca del prezzo migliore | Trova la spesa minima tra negozi, offerte e codici sconto | 8 | 4 | 7 |
+| Organizzazione di viaggi | Combina voli, treni e alloggi al costo minimo, rispettando i vincoli | 8 | 4 | 5 |
+| Uso degli strumenti | Lavora su file, server e programmi senza fare danni | 10 | 4 | 7 |
+| Memoria nei progetti lunghi | Ricorda decisioni e regole prese mesi prima, anche se cambiano | 10 | 4 | 8 |
+| Agenda e organizzazione | Gestisce impegni, spese divise e messaggi da mandare | 9 | 4 | 5 |
+| Scrittura in italiano | Scrive, corregge e riassume in un italiano naturale | 9 | 4 | 4 |
+| Cultura generale | Risponde su tecnologia, casa, montagna, storia, Italia | 12 | 4 | 3 |
+| Problem solving | Trova la soluzione più semplice o meno cara, con quello che c'è già | 10 | 4 | 6 |
+| Accuratezza | Dice quando non sa, non inventa e non cede sui dati falsi | 8 | 4 | 4 |
+| Lingua e traduzione | Coglie ironia e modi di dire, traduce tra italiano e inglese | 16 | 4 | 6 |
+| Intelligenza emotiva | Riconosce emozioni, sottintesi e manipolazioni | 11 | 4 | 5 |
+| Conoscenza specialistica | Risponde a domande difficili: inventare costa più che dire «non lo so» | 7 | 4 | 5 |
+| Prestazioni in inglese | Dieci prove uguali a quelle italiane, ma in inglese | 10 | 4 | 4 |
 | **Totale** | | **181** | **68** | **105** |
 
 Nomi, negozi, prezzi, indirizzi e password nelle domande sono inventati. Quando serve cercare o agire, il modello lavora su un piccolo Internet finto e su file, server e calendari finti: non cambiano mai, quindi un modello provato oggi e uno provato tra un anno si confrontano.
