@@ -1,0 +1,15 @@
+prova,titolo,categoria,giro veloce,GPT-6 Luna · Codex CLI,Qwen4 35B A3B
+codice-sincronizza,Tre telefoni che non si capiscono: spese che spariscono e si sdoppiano,Codice difficile,no,100,81
+codice-linguaggio,Scrivere da zero un piccolo linguaggio per interrogare le spese,Codice difficile,no,71,
+codice-veloce,Quattro conti lentissimi da rendere veloci senza cambiare un numero,Codice difficile,no,100,100
+codice-libreria,Passare a una libreria di pagamenti nuova senza che nessuno se ne accorga,Codice difficile,no,61,100
+progetti-memoria,"La memoria in disordine: come sono messi tutti i progetti, oggi",Repo e progetti,no,87,100
+progetti-rilascio,Il rilascio di una repo con dodici pacchetti che si tirano dietro a vicenda,Repo e progetti,no,62,100
+progetti-sessione,"Finire una sessione lunga di richieste dettate, coi ripensamenti in mezzo",Repo e progetti,no,100,76
+progetti-piano,"Il cantiere in casa: otto persone, ognuna coi suoi impegni, e finire prima possibile",Repo e progetti,no,100,100
+server-catena,Il server di casa va a pezzi: risalire alla causa vera e rimettere tutto in piedi,Server di casa,no,68,100
+server-dischi,"Cambiare i dischi con tre attacchi soli, senza restare mai senza una copia",Server di casa,no,0,83
+server-porte,Chi può entrare: rimettere a posto i permessi di tutta la rete di casa,Server di casa,no,,
+ragionare-doppi,Pagati due volte: ricostruire la giornata da quattro registri con gli orologi sfasati,Ragionare sui dati,no,51,50
+ragionare-conti,"Quanto ho speso davvero: tre banche, valute, rimborsi e doppioni da ripulire",Ragionare sui dati,no,100,100
+ragionare-listino,"Capire come fa i conti un programma senza sorgente, con 60 domande in tutto",Ragionare sui dati,no,4,47

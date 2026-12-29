@@ -72,6 +72,15 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 </details>
 
+## Hard jobs
+
+14 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 1.1. A separate ranking: these scores can't be compared with the ones above. The jobs are few, so only big gaps count.
+
+| # | Model | Agent | Score | ± | Code | Projects | Server | Reasoning | Cost per job | Minutes per job |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **67.6** | 15.5 | 83 | 87 | 34 | 52 | – | 2.1 |
+| · | Qwen4 35B A3B | none | **87.1** | 9.0 | 94 | 94 | 92 | 66 | 1.5¢ | 3.3 |
+
 ## On a Tesla P100
 
 The score that matters to me is the one at home: my benchmark on my card, with the compressed file that fits. The online one is the same benchmark, but the model ran on OpenRouter's servers, less compressed.
@@ -138,6 +147,44 @@ Whenever I change watts, driver or engine I run the same measurement again. The 
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Official build, card at 1012 MHz | 115 (512) | **10.1** | – | 77 | ~1.91 |
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Raw text, no reasoning, MTP off, KV q8\_0, flash attention<br>Built for the P100, card at 1012 MHz | 125 (512) | 10.0 | – | 72 | ~1.93 |
 
+## The famous benchmarks
+
+Numbers measured by others, read on 29 December 2026: I tested nothing here. Average of DeepSWE and Terminal-Bench 2.1 with the Pi agent, on the files that fit one P100. The rest, classics included, is on the [site](https://marcoperazzolo.github.io/perabench/?lang=en#famosi).
+
+| # | Model | File | GB on the card | Score | 95% interval |
+|--:|---|---|--:|--:|--:|
+| 1 | Muse Glimmer 1.5 | GSQ-RCO IQ3\_S | 13.4 | **73.3** | 68–78 |
+| 2 | Muse Glimmer 1.5 | Ora 2.5bpw | 8.9 | **73.1** | 68–78 |
+| 3 | Muse Glimmer 1.5 | Ora 3.1bpw | 10.7 | **72.8** | 68–78 |
+| 4 | Muse Glimmer 1.5 | GSQ-RCO IQ3\_XXS | 12.6 | **71.5** | 66–77 |
+| 5 | Muse Glimmer 1.5 | GSQ-RCO IQ2\_XS | 11.0 | **70.0** | 65–75 |
+| 6 | Muse Glimmer 1.5 | Magnitude QAD IQ3\_XXS | 11.3 | **69.8** | 64–75 |
+| 7 | Muse Glimmer 1.5 | GSQ-RCO IQ2\_S | 11.8 | **69.5** | 64–75 |
+| 8 | Qwen4 35B A3B | GSQ-RCO IQ3\_XXS | 15.5 | **60.6** | 56–66 |
+| 9 | Muse Glimmer 1.5 | Magnitude QAD IQ2\_XXS | 8.6 | **59.8** | 54–66 |
+| 10 | Qwen4 35B A3B | GSQ-RCO Q2\_K\_XL | 14.5 | **58.2** | 51–65 |
+| 11 | Qwen4 35B A3B | QUASAR IQ2\_S | 13.4 | **53.2** | 46–60 |
+| 12 | Qwen4 35B A3B | GSQ-RCO IQ2\_S | 13.4 | **51.4** | 44–58 |
+
+Source: [OpenEvals Local LLM Leaderboard](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard), 29 December 2026.
+
+## Which agent
+
+Qwen4 35B A3B with different agents, according to [Harness Leaderboard, Joel Niklaus](https://huggingface.co/spaces/harness-hub/harness-leaderboard), 29 December 2026: the top ten. If the intervals overlap, the gap can be down to chance.
+
+| # | Agent | Score | 95% interval | US cents per task | Tokens per task |
+|--:|---|--:|--:|--:|--:|
+| 1 | Claude Code | **61.9** | 55–69 | 5.3 | 11.9M |
+| 2 | OpenHands SDK | **61.7** | 55–68 | 3.5 | 7.6M |
+| 3 | Qwen Code | **60.0** | 53–67 | 4.3 | 8.5M |
+| 4 | DeepSeek Harness | **59.9** | 53–67 | 5.1 | 11.5M |
+| 5 | Grok Build | **59.7** | 53–66 | 5.4 | 12.7M |
+| 6 | FreeHand 0.1.6 | **59.4** | 53–66 | 1.9 | 4.2M |
+| 7 | Kimi Code | **59.2** | 52–66 | 3.2 | 7.3M |
+| 8 | ZCode | **59.2** | 52–66 | 4.2 | 9.5M |
+| 9 | fx | **59.1** | 52–66 | 3.4 | 7.7M |
+| 10 | FreeHand 0.1.3 | **58.8** | 52–66 | 1.7 | 3.6M |
+
 ## The tests
 
 | Category | What it looks at | Tests | In the quick round | Weight |
@@ -192,6 +239,7 @@ Whatever is published ends up in the text used to train new models. With questio
 ## Data
 
 - [risultati/voti.csv](risultati/voti.csv): scores test by test.
+- [risultati/difficili.csv](risultati/difficili.csv): hard jobs.
 - [risultati/prestazioni.csv](risultati/prestazioni.csv): performance log.
 - [dati.json](dati.json): all the numbers on the site.
 

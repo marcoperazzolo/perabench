@@ -72,6 +72,15 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 </details>
 
+## Lavori difficili
+
+14 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 1.1. Classifica a parte: questi voti non si confrontano con quelli qui sopra. I lavori sono pochi, quindi contano solo le differenze grandi.
+
+| # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Ragionare | Costo a lavoro | Minuti a lavoro |
+|--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **67,6** | 15,5 | 83 | 87 | 34 | 52 | – | 2,1 |
+| · | Qwen4 35B A3B | nessuno | **87,1** | 9,0 | 94 | 94 | 92 | 66 | 1,5 cent | 3,3 |
+
 ## Su una Tesla P100
 
 Il voto che conta per me è quello in casa: il mio benchmark sulla mia scheda, col file compresso che ci sta. Quello online è lo stesso benchmark, ma il modello girava sui server di OpenRouter, meno compresso.
@@ -138,6 +147,44 @@ Ogni volta che cambio watt, driver o motore rifaccio la stessa misura. In grasse
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Testo grezzo, senza ragionamento, MTP spento, KV q8\_0, flash attention<br>Versione ufficiale, scheda a 1012 MHz | 115 (512) | **10,1** | – | 77 | ~1,91 |
 | 2026-12-07 | Qwen3.8 27B | UD-Q3\_K\_XL, 125 W, driver 582.99, llama.cpp b13046<br>Testo grezzo, senza ragionamento, MTP spento, KV q8\_0, flash attention<br>Compilato per la P100, scheda a 1012 MHz | 125 (512) | 10,0 | – | 72 | ~1,93 |
 
+## I benchmark famosi
+
+Numeri misurati da altri, letti il 29 dicembre 2026: qui non ho provato niente io. Media di DeepSWE e Terminal-Bench 2.1 con l'agente Pi, sui file che stanno in una P100. Tutto il resto, compresi i classici, è sul [sito](https://marcoperazzolo.github.io/perabench/#famosi).
+
+| # | Modello | File | GB sulla scheda | Voto | Intervallo al 95% |
+|--:|---|---|--:|--:|--:|
+| 1 | Muse Glimmer 1.5 | GSQ-RCO IQ3\_S | 13,4 | **73,3** | 68–78 |
+| 2 | Muse Glimmer 1.5 | Ora 2.5bpw | 8,9 | **73,1** | 68–78 |
+| 3 | Muse Glimmer 1.5 | Ora 3.1bpw | 10,7 | **72,8** | 68–78 |
+| 4 | Muse Glimmer 1.5 | GSQ-RCO IQ3\_XXS | 12,6 | **71,5** | 66–77 |
+| 5 | Muse Glimmer 1.5 | GSQ-RCO IQ2\_XS | 11,0 | **70,0** | 65–75 |
+| 6 | Muse Glimmer 1.5 | Magnitude QAD IQ3\_XXS | 11,3 | **69,8** | 64–75 |
+| 7 | Muse Glimmer 1.5 | GSQ-RCO IQ2\_S | 11,8 | **69,5** | 64–75 |
+| 8 | Qwen4 35B A3B | GSQ-RCO IQ3\_XXS | 15,5 | **60,6** | 56–66 |
+| 9 | Muse Glimmer 1.5 | Magnitude QAD IQ2\_XXS | 8,6 | **59,8** | 54–66 |
+| 10 | Qwen4 35B A3B | GSQ-RCO Q2\_K\_XL | 14,5 | **58,2** | 51–65 |
+| 11 | Qwen4 35B A3B | QUASAR IQ2\_S | 13,4 | **53,2** | 46–60 |
+| 12 | Qwen4 35B A3B | GSQ-RCO IQ2\_S | 13,4 | **51,4** | 44–58 |
+
+Fonte: [OpenEvals Local LLM Leaderboard](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard), 29 dicembre 2026.
+
+## Quale agente
+
+Qwen4 35B A3B con agenti diversi, secondo [Harness Leaderboard, Joel Niklaus](https://huggingface.co/spaces/harness-hub/harness-leaderboard), 29 dicembre 2026: i primi dieci. Se gli intervalli si toccano, la differenza può essere un caso.
+
+| # | Agente | Voto | Intervallo al 95% | Cent a compito | Token a compito |
+|--:|---|--:|--:|--:|--:|
+| 1 | Claude Code | **61,9** | 55–69 | 5,3 | 11,9M |
+| 2 | OpenHands SDK | **61,7** | 55–68 | 3,5 | 7,6M |
+| 3 | Qwen Code | **60,0** | 53–67 | 4,3 | 8,5M |
+| 4 | DeepSeek Harness | **59,9** | 53–67 | 5,1 | 11,5M |
+| 5 | Grok Build | **59,7** | 53–66 | 5,4 | 12,7M |
+| 6 | FreeHand 0.1.6 | **59,4** | 53–66 | 1,9 | 4,2M |
+| 7 | Kimi Code | **59,2** | 52–66 | 3,2 | 7,3M |
+| 8 | ZCode | **59,2** | 52–66 | 4,2 | 9,5M |
+| 9 | fx | **59,1** | 52–66 | 3,4 | 7,7M |
+| 10 | FreeHand 0.1.3 | **58,8** | 52–66 | 1,7 | 3,6M |
+
 ## Le prove
 
 | Categoria | Cosa guarda | Prove | Nel giro veloce | Peso sul voto |
@@ -192,6 +239,7 @@ Quello che si pubblica finisce nei testi con cui si addestrano i modelli nuovi. 
 ## Dati
 
 - [risultati/voti.csv](risultati/voti.csv): voti prova per prova.
+- [risultati/difficili.csv](risultati/difficili.csv): lavori difficili.
 - [risultati/prestazioni.csv](risultati/prestazioni.csv): registro delle prestazioni.
 - [dati.json](dati.json): tutti i numeri del sito.
 
