@@ -78,7 +78,7 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 | # | Model | Agent | Score | ± | Code | Projects | Server | Reasoning | Cost per job | Minutes per job |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **67.6** | 15.5 | 83 | 87 | 34 | 52 | – | 2.1 |
+| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **69.8** | 14.1 | 83 | 87 | 45 | 52 | – | 2.2 |
 | · | Qwen4 35B A3B | none | **87.1** | 9.0 | 94 | 94 | 92 | 66 | 1.5¢ | 3.3 |
 
 ## On a Tesla P100
