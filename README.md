@@ -82,7 +82,7 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 | # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Ragionare | Al limite | Costo a lavoro | Minuti a lavoro |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **57,2** | 18,5 | 83 | 87 | 45 | 52 | 33 | – | 2,1 |
+| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **60,9** | 15,2 | 83 | 87 | 45 | 52 | 44 | – | 2,3 |
 | · | Mistral 5 Nano | nessuno | **100,0** | 0,0 | 100 | 100 | 100 | 100 | – | 1,5 cent | 3,0 |
 | · | Qwen4 35B A3B | nessuno | **87,4** | 8,5 | 94 | 94 | 94 | 66 | – | 1,4 cent | 3,2 |
 | · | Inkling 2 Mini | nessuno | **43,7** | 26,1 | 50 | 25 | 61 | – | – | 1,9 cent | 4,0 |
