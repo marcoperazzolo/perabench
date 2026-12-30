@@ -8,7 +8,7 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 ## Results
 
-15 models tested. Questions version 1.2, updated on 29 December 2026. Score from 0 to 100 on the 66 tests that every model has taken.
+15 models tested. Questions version 1.2, updated on 30 December 2026. Score from 0 to 100 on the 66 tests that every model has taken.
 
 <a href="https://marcoperazzolo.github.io/perabench/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-en-scuro.svg"><img alt="Quality and cost of each model, with the Pareto line" src="grafici/costo-en-chiaro.svg" width="860"></picture></a>
 
@@ -78,11 +78,11 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 ## PeraBench Hard
 
-17 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 2.0. The jobs are few, so only big gaps count.
+19 whole jobs, each in a folder with its own files, marked with tests the worker never sees. Version 3.0. The jobs are few, so only big gaps count.
 
 | # | Model | Agent | Score | ± | Code | Projects | Server | Data | Frontier | Cost per job | Minutes per job |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **60.9** | 15.2 | 83 | 87 | 45 | 52 | 44 | – | 2.3 |
+| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **61.8** | 14.5 | 83 | 87 | 45 | 52 | 46 | – | 2.4 |
 | · | Mistral 5 Nano | none | **100.0** | 0.0 | 100 | 100 | 100 | 100 | – | 1.5¢ | 3.0 |
 | · | Qwen4 35B A3B | none | **87.4** | 8.5 | 94 | 94 | 94 | 66 | – | 1.4¢ | 3.2 |
 | · | Inkling 2 Mini | none | **43.7** | 26.1 | 50 | 25 | 61 | – | – | 1.9¢ | 4.0 |
@@ -94,10 +94,10 @@ The score that matters to me is the one at home: my benchmark on my card, with t
 
 | Model | File | At home | Online | Reads, tokens/s | Writes, tokens/s | Electricity, $ per million | OpenRouter, $ per million |
 |---|---|--:|--:|--:|--:|--:|--:|
-| Qwen4 35B A3B | UD-IQ2\_S, 14.0 GB, 128k context | to be tested | 93.8 | **200** | **29** | ~0.69 | 0.15 |
+| Qwen4 35B A3B | UD-IQ2\_S, 14.0 GB, 128k context | to be tested | 93.8 | **200** | **29** | ~0.69 | 0.36 |
 | Inkling 2 Mini | UD-Q3\_K\_XL, 13.6 GB, 256k context | to be tested | 90.4 | – | ~30 | ~0.66 | 0.10 |
 | Qwen3.6 35B A3B | UD-Q3\_K\_S, 15.4 GB, 64k context | to be tested | 80.6 | – | ~40 | ~0.50 | 0.90 |
-| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12.9 GB, 64k context | to be tested | 71.3 | – | **28** | ~0.71 | 0.23 |
+| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12.9 GB, 64k context | to be tested | 71.3 | – | **28** | ~0.71 | 0.22 |
 | gpt-oss-20b | MXFP4, 128k context | to be tested | 66.5 | – | **24** | ~0.83 | 0.13 |
 | GLM 4.7 Flash | UD-Q2\_K\_XL, 11.9 GB, 75k context | to be tested | 59.9 | – | ~29 | ~0.69 | 0.40 |
 | LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14.9 GB, 107k context | to be tested | 41.9 | – | ~34 | ~0.58 | 0.70 |
@@ -115,10 +115,10 @@ Only one is installed so far: these are all estimates.
 | Model | File | At home | Online | Reads, tokens/s | Writes, tokens/s | Electricity, $ per million | OpenRouter, $ per million |
 |---|---|--:|--:|--:|--:|--:|--:|
 | Mistral 5 Nano | UD-IQ2\_XXS, 26.8 GB, 256k context | – | 94.7 | – | ~27 | ~0.86 | 0.12 |
-| Qwen4 35B A3B | UD-Q6\_K, 29.2 GB, 112k context | – | 93.8 | – | ~20 | ~1.16 | 0.15 |
+| Qwen4 35B A3B | UD-Q6\_K, 29.2 GB, 112k context | – | 93.8 | – | ~20 | ~1.16 | 0.36 |
 | Inkling 2 Mini | UD-Q4\_K\_XL, 17.6 GB, 256k context | – | 90.4 | – | ~26 | ~0.90 | 0.10 |
 | Qwen3.6 35B A3B | UD-Q6\_K, 29.3 GB, 130k context | – | 80.6 | – | ~29 | ~0.80 | 0.90 |
-| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21.2 GB, 256k context | – | 71.3 | – | ~21 | ~1.11 | 0.23 |
+| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21.2 GB, 256k context | – | 71.3 | – | ~21 | ~1.11 | 0.22 |
 | gpt-oss-20b | UD-Q8\_K\_XL, 13.2 GB, 128k context | – | 66.5 | – | ~23 | ~1.01 | 0.13 |
 | Nemotron 3.5 Lightning | UD-Q4\_K\_XL, 25.5 GB, 256k context | – | 62.8 | – | ~24 | ~0.97 | 0.16 |
 | GLM 4.7 Flash | UD-Q6\_K\_XL, 26.2 GB, 82k context | – | 59.9 | – | ~18 | ~1.29 | 0.40 |

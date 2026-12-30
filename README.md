@@ -8,7 +8,7 @@ Quale modello di AI conviene a chi scrive in italiano, online e in casa su una T
 
 ## Risultati
 
-15 modelli provati. Versione 1.2 delle domande, aggiornata il 29 dicembre 2026. Voto da 0 a 100 su 66 prove, quelle che hanno fatto tutti.
+15 modelli provati. Versione 1.2 delle domande, aggiornata il 30 dicembre 2026. Voto da 0 a 100 su 66 prove, quelle che hanno fatto tutti.
 
 <a href="https://marcoperazzolo.github.io/perabench/"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-it-scuro.svg"><img alt="Qualità e costo di ogni modello, con la linea di Pareto" src="grafici/costo-it-chiaro.svg" width="860"></picture></a>
 
@@ -78,11 +78,11 @@ Il ± è il margine d'errore al 90%. Il puntino segna chi non ha finito il giro:
 
 ## PeraBench Hard
 
-17 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 2.0. I lavori sono pochi: contano solo le differenze grandi.
+19 lavori interi, ognuno in una cartella coi suoi file, corretti con test che chi lavora non vede. Versione 3.0. I lavori sono pochi: contano solo le differenze grandi.
 
 | # | Modello | Agente | Voto | ± | Codice | Progetti | Server | Dati | Frontiera | Costo a lavoro | Minuti a lavoro |
 |--:|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **60,9** | 15,2 | 83 | 87 | 45 | 52 | 44 | – | 2,3 |
+| 1 | GPT-6 Luna | Codex CLI 0.166.0 | **61,8** | 14,5 | 83 | 87 | 45 | 52 | 46 | – | 2,4 |
 | · | Mistral 5 Nano | nessuno | **100,0** | 0,0 | 100 | 100 | 100 | 100 | – | 1,5 cent | 3,0 |
 | · | Qwen4 35B A3B | nessuno | **87,4** | 8,5 | 94 | 94 | 94 | 66 | – | 1,4 cent | 3,2 |
 | · | Inkling 2 Mini | nessuno | **43,7** | 26,1 | 50 | 25 | 61 | – | – | 1,9 cent | 4,0 |
@@ -94,10 +94,10 @@ Il voto che conta per me è quello in casa: il mio benchmark sulla mia scheda, c
 
 | Modello | File | In casa | Online | Legge, token/s | Scrive, token/s | Corrente, $ al milione | OpenRouter, $ al milione |
 |---|---|--:|--:|--:|--:|--:|--:|
-| Qwen4 35B A3B | UD-IQ2\_S, 14,0 GB, contesto 128k | da provare | 93,8 | **200** | **29** | ~0,69 | 0,15 |
+| Qwen4 35B A3B | UD-IQ2\_S, 14,0 GB, contesto 128k | da provare | 93,8 | **200** | **29** | ~0,69 | 0,36 |
 | Inkling 2 Mini | UD-Q3\_K\_XL, 13,6 GB, contesto 256k | da provare | 90,4 | – | ~30 | ~0,66 | 0,10 |
 | Qwen3.6 35B A3B | UD-Q3\_K\_S, 15,4 GB, contesto 64k | da provare | 80,6 | – | ~40 | ~0,50 | 0,90 |
-| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12,9 GB, contesto 64k | da provare | 71,3 | – | **28** | ~0,71 | 0,23 |
+| Gemma 4 26B A4B | UD-Q3\_K\_XL, 12,9 GB, contesto 64k | da provare | 71,3 | – | **28** | ~0,71 | 0,22 |
 | gpt-oss-20b | MXFP4, contesto 128k | da provare | 66,5 | – | **24** | ~0,83 | 0,13 |
 | GLM 4.7 Flash | UD-Q2\_K\_XL, 11,9 GB, contesto 75k | da provare | 59,9 | – | ~29 | ~0,69 | 0,40 |
 | LFM2.5-24B-A2B | UD-Q4\_K\_XL, 14,9 GB, contesto 107k | da provare | 41,9 | – | ~34 | ~0,58 | 0,70 |
@@ -115,10 +115,10 @@ Per ora ne ho montata una sola: queste sono tutte stime.
 | Modello | File | In casa | Online | Legge, token/s | Scrive, token/s | Corrente, $ al milione | OpenRouter, $ al milione |
 |---|---|--:|--:|--:|--:|--:|--:|
 | Mistral 5 Nano | UD-IQ2\_XXS, 26,8 GB, contesto 256k | – | 94,7 | – | ~27 | ~0,86 | 0,12 |
-| Qwen4 35B A3B | UD-Q6\_K, 29,2 GB, contesto 112k | – | 93,8 | – | ~20 | ~1,16 | 0,15 |
+| Qwen4 35B A3B | UD-Q6\_K, 29,2 GB, contesto 112k | – | 93,8 | – | ~20 | ~1,16 | 0,36 |
 | Inkling 2 Mini | UD-Q4\_K\_XL, 17,6 GB, contesto 256k | – | 90,4 | – | ~26 | ~0,90 | 0,10 |
 | Qwen3.6 35B A3B | UD-Q6\_K, 29,3 GB, contesto 130k | – | 80,6 | – | ~29 | ~0,80 | 0,90 |
-| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21,2 GB, contesto 256k | – | 71,3 | – | ~21 | ~1,11 | 0,23 |
+| Gemma 4 26B A4B | UD-Q5\_K\_XL, 21,2 GB, contesto 256k | – | 71,3 | – | ~21 | ~1,11 | 0,22 |
 | gpt-oss-20b | UD-Q8\_K\_XL, 13,2 GB, contesto 128k | – | 66,5 | – | ~23 | ~1,01 | 0,13 |
 | Nemotron 3.5 Lightning | UD-Q4\_K\_XL, 25,5 GB, contesto 256k | – | 62,8 | – | ~24 | ~0,97 | 0,16 |
 | GLM 4.7 Flash | UD-Q6\_K\_XL, 26,2 GB, contesto 82k | – | 59,9 | – | ~18 | ~1,29 | 0,40 |
