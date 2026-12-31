@@ -8,7 +8,7 @@ Which AI model is worth it if you write to it in Italian, online and at home on 
 
 ## Results
 
-15 models tested. Questions version 1.2, updated on 30 December 2026. Score from 0 to 100 on the 66 tests that every model has taken.
+15 models tested. Questions version 1.2, updated on 31 December 2026. Score from 0 to 100 on the 66 tests that every model has taken.
 
 <a href="https://marcoperazzolo.github.io/perabench/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="grafici/costo-en-scuro.svg"><img alt="Quality and cost of each model, with the Pareto line" src="grafici/costo-en-chiaro.svg" width="860"></picture></a>
 
